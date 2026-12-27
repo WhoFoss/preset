@@ -27,21 +27,53 @@ if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
 fi
 
 # ==============================
-# Prompt (PS1)
+# Prompt (PS1) - Powerline WhoFoss
 # ==============================
-if [ -n "$KITTY_WINDOW_ID" ]; then
-    # Dentro do Kitty
-    PS1=$'\[\e[48;5;235m\e[38;5;67m\] \uf489 \[\e[38;5;250m\]${SSH_CONNECTION:+ssh@}\u: \w \[\e[0m\e[38;5;238m\]▌\[\e[0m\]'
-else
-    # Fora do Kitty
-    case "$TERM" in
-        xterm*|rxvt*|*-256color)
-            PS1='\[\033[38;5;196m\]╭──(\[\033[38;5;27;1m\]W800\[\033[38;5;196m\])\[\033[38;5;27m\]-\[\033[38;5;196m\](\[\033[38;5;27m\]${SSH_CONNECTION:+ssh@}$(whoami)\[\033[38;5;196m\])\n\[\033[38;5;196m\]╰─[\[\033[38;5;27m\]\W\[\033[38;5;196m\]]\[\033[38;5;27m\]-\[\033[38;5;196m\]}\[\033[0m\] '            ;;
-        *)
-            PS1='\[\033[31m\]╭──(\[\033[34;1m\]WhoFoss\[\033[0;31m\])\[\033[34m\]-\[\033[0;31m\](\[\033[34m\]${SSH_CONNECTION:+ssh@}$(whoami)\[\033[0;31m\])\n\[\033[31m\]╰─[\[\033[34m\]\W\[\033[0;31m\]]\[\033[34m\]-\[\033[0;31m\]}\[\033[0m\] '            ;;
-    esac
-fi
+ps1_powerline() {
+  NOME="WHOFOSS"; GIT_SUJO=0; PROMPT_DIRTRIM=3
+  ICONE=$'\uf306'; SEP=$'\ue0b1'; GIT_ICONE=$'\ue0a0'; PONTA=$'\ue0b0'
 
+  _c() { printf '\001%s\002' "$(tput "$@")"; }
+  C_RST=$(_c sgr0);        C_BLD=$(_c bold);        C_FUNDO=$(_c setab 235)
+  C_CINZA=$(_c setaf 240); C_BRANCO=$(_c setaf 15)
+  C_VERDE=$(_c setaf 2);   C_VERMELHO=$(_c setaf 1)
+  C_MAGENTA=$(_c setaf 5); C_AMARELO=$(_c setaf 3)
+  C_PONTA=$(_c setaf 235)
+
+  _ps1_git() {
+    _PS1_RAMO=""
+    local saida ramo
+    saida=$(git status --porcelain=v2 --branch --untracked-files=no 2>/dev/null) || return
+    ramo=$(sed -n 's/^# branch.head //p' <<<"$saida")
+    [[ $ramo == "(detached)" ]] && ramo=$(git rev-parse --short HEAD 2>/dev/null)
+    ramo=${ramo//[\$\`\\]/}
+    if ((GIT_SUJO)) && grep -qv '^#' <<<"$saida"; then
+      _PS1_RAMO="${C_AMARELO}${ramo}*"
+    else
+      _PS1_RAMO="${C_MAGENTA}${ramo}"
+    fi
+  }
+
+  _ps1_montar() {
+    local rc=$?
+    local cor=$C_VERDE esq
+    ((rc)) && cor=$C_VERMELHO
+
+    printf '\033]0;%s@%s:%s\007' "$USER" "${HOSTNAME%%.*}" "${PWD/#$HOME/~}"
+
+    esq="${C_FUNDO}${cor}${ICONE} ${C_CINZA}${SEP} ${C_BLD}${C_BRANCO}${NOME} ${C_CINZA}${SEP} ${C_AMARELO}\w "
+
+    _ps1_git
+    [[ -n $_PS1_RAMO ]] && esq+="${C_CINZA}${SEP} ${C_MAGENTA}${GIT_ICONE} ${_PS1_RAMO} "
+    esq+="${C_RST}${C_PONTA}${PONTA}${C_RST}"
+
+    PS1="${esq} "
+  }
+
+  PROMPT_COMMAND=_ps1_montar
+}
+
+ps1_powerline
 
 # ==============================
 # Aliases (base)

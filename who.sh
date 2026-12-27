@@ -395,6 +395,22 @@ fonte_terminal() {
     _config "fonte do xfce4-terminal"
 }
 
+# Define a Nerd Font e cursor bloco no GNOME Terminal.
+fonte_gnome_terminal() {
+    command -v gsettings &>/dev/null || return 0
+    command -v gnome-terminal &>/dev/null || return 0
+
+    local perfil
+    perfil=$(gsettings get org.gnome.Terminal.ProfilesList default 2>/dev/null | tr -d "'")
+    [[ -n "$perfil" ]] || return 0
+
+    local schema="org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:${perfil}/"
+    gsettings set "$schema" use-system-font false
+    gsettings set "$schema" font "JetBrainsMono Nerd Font 12"
+    gsettings set "$schema" cursor-shape "block"
+    _config "fonte e cursor do gnome-terminal"
+}
+
 # Aplica o tema de ícones Papirus-Dark no XFCE.
 icones_aplicar() {
     local tema="Papirus-Dark"
@@ -456,6 +472,7 @@ fastfetch_install
 get_fastfetch_config
 fonte_instalar
 fonte_terminal
+fonte_gnome_terminal
 get_dotfiles
 _debloat
 get_kitty_configs
