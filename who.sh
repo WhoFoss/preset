@@ -71,7 +71,6 @@ declare -A kitty_configs=(
 # Flatpaks (friendly name -> id).
 declare -A flatpaks=(
     [Thunderbird]="org.mozilla.thunderbird_esr"
-    [KeepassXC]="org.keepassxc.KeePassXC"
     [Tuta]="com.tutanota.Tutanota"
     [Obsidian]="md.obsidian.Obsidian"
 )
@@ -86,6 +85,7 @@ apt_pkgs=(
     "fastboot|fastboot"
     "papirus-icon-theme|"
     "firefox|firefox firefox-esr"
+    "keepassxc|keepassxc"
 )
 
 # Apt packages to remove (wildcards allowed); edit to taste.
@@ -101,7 +101,6 @@ debloat_cfgs=(
 # Flatpak detection (friendly name -> pattern|possible commands).
 declare -A flatpaks_detect=(
     [Thunderbird]="thunderbird|thunderbird"
-    [KeepassXC]="keepassxc|keepassxc"
     [Tuta]="tutanota|tutanota-desktop tutanota"
     [Obsidian]="obsidian|obsidian"
 )
