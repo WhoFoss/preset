@@ -17,7 +17,6 @@
 # - Organização do repositório em dotfiles/ e config/.
 # - PS1 powerline com ícone Debian e ponta no fundo; Nerd Font e cursor bloco
 #   no GNOME Terminal.
-# - Remoção da pasta tinyfetch.
 #
 #------------------------------------------------------------------------------|
 
