@@ -5,7 +5,7 @@
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WhoFoss/preset/refs/heads/main/who.sh | bash
+curl -fsSL https://raw.githubusercontent.com/WhoFoss/preset/refs/heads/main/who.sh | sudo bash
 ```
 
 `who.sh` installs packages and the **JetBrainsMono Nerd Font** (required for the

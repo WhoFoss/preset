@@ -1,1 +1,27 @@
-{"sha":"e10d1f443ffe703219d88085330778491c676131","node_id":"B_kwDORzZs2toAKGUxMGQxZjQ0M2ZmZTcwMzIxOWQ4ODA4NTMzMDc3ODQ5MWM2NzYxMzE","size":519,"url":"https://api.github.com/repos/WhoFoss/preset/git/blobs/e10d1f443ffe703219d88085330778491c676131","content":"4paI4paIICDilojilojilojilojilojilogK4paI4paIICDilojiloggIOKW\niOKWiArilojilojilojilojilojiloggIOKWiOKWiAoK4paI4paIICDiloji\nlojilojilojilojilogK4paI4paIICDilojiloggIOKWiOKWiArilojiloji\nlojilojilojiloggIOKWiOKWiAoK4paI4paI4paI4paI4paI4paI4paI4paI\n4paI4paICuKWiOKWiCAgICAgIOKWiOKWiArilojilojilojilojilojiloji\nlojilojilojilogKCuKWiOKWiArilojiloggIOKWiOKWiArilojilojiloji\nlojilojilojilojilojilojilogKCuKWiOKWiOKWiOKWiOKWiOKWiOKWiOKW\niOKWiOKWiArilojiloggICAgICDilojilogK4paI4paI4paI4paI4paI4paI\n4paI4paI4paI4paICgogICAg4paI4paI4paI4paI4paI4paICiAgICDiloji\nlogK4paI4paI4paI4paI4paI4paI4paI4paI4paI4paICgrilojilojiloji\nlojilojilojilojilojilojilogKICAgIOKWiOKWiOKWiOKWiArilojiloji\nlojilojilojilojilojilojilojilogK\n","encoding":"base64"}
+██  ██████
+██  ██  ██
+██████  ██
+
+██  ██████
+██  ██  ██
+██████  ██
+
+██████████
+██      ██
+██████████
+
+██
+██  ██
+██████████
+
+██████████
+██      ██
+██████████
+
+    ██████
+    ██
+██████████
+
+██████████
+    ████
+██████████

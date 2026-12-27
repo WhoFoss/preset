@@ -1,1 +1,210 @@
-{"sha":"e4d9ef47c31d3649710f81e3980b8ff399d093f1","node_id":"B_kwDORzZs2toAKGU0ZDllZjQ3YzMxZDM2NDk3MTBmODFlMzk4MGI4ZmYzOTlkMDkzZjE","size":5229,"url":"https://api.github.com/repos/WhoFoss/preset/git/blobs/e4d9ef47c31d3649710f81e3980b8ff399d093f1","content":"IyB+Ly5iYXNocmMKIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0K\nIyBFeGVjdcOnw6NvIGFwZW5hcyBpbnRlcmF0aXZhCiMgPT09PT09PT09PT09\nPT09PT09PT09PT09PT09PT09CmNhc2UgJC0gaW4KICAgICppKikgOzsKICAg\nICAgKikgcmV0dXJuOzsKZXNhYwoKIyA9PT09PT09PT09PT09PT09PT09PT09\nPT09PT09PT0KIyBIaXN0w7NyaWNvCiMgPT09PT09PT09PT09PT09PT09PT09\nPT09PT09PT09CkhJU1RDT05UUk9MPWlnbm9yZWJvdGgKSElTVFNJWkU9MTAw\nMApISVNURklMRVNJWkU9MjAwMAoKc2hvcHQgLXMgaGlzdGFwcGVuZApzaG9w\ndCAtcyBjaGVja3dpbnNpemUKCiMgPT09PT09PT09PT09PT09PT09PT09PT09\nPT09PT09CiMgQW1iaWVudGUKIyA9PT09PT09PT09PT09PT09PT09PT09PT09\nPT09PT0KWyAteCAvdXNyL2Jpbi9sZXNzcGlwZSBdICYmIGV2YWwgIiQoU0hF\nTEw9L2Jpbi9iYXNoIGxlc3NwaXBlKSIKCmlmIFsgLXogIiR7ZGViaWFuX2No\ncm9vdDotfSIgXSAmJiBbIC1yIC9ldGMvZGViaWFuX2Nocm9vdCBdOyB0aGVu\nCiAgICBkZWJpYW5fY2hyb290PSQoPCAvZXRjL2RlYmlhbl9jaHJvb3QpCmZp\nCgojID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQojIFByb21wdCAo\nUFMxKSAtIFBvd2VybGluZSBXaG9Gb3NzCiMgPT09PT09PT09PT09PT09PT09\nPT09PT09PT09PT09CnBzMV9wb3dlcmxpbmUoKSB7CiAgTk9NRT0iV0hPRk9T\nUyI7IEdJVF9TVUpPPTA7IFBST01QVF9ESVJUUklNPTMKICBJQ09ORT0kJ1x1\nZjMwNic7IFNFUD0kJ1x1ZTBiMSc7IEdJVF9JQ09ORT0kJ1x1ZTBhMCc7IFBP\nTlRBPSQnXHVlMGIwJwoKICBfYygpIHsgcHJpbnRmICdcMDAxJXNcMDAyJyAi\nJCh0cHV0ICIkQCIpIjsgfQogIENfUlNUPSQoX2Mgc2dyMCk7ICAgICAgICBD\nX0JMRD0kKF9jIGJvbGQpOyAgICAgICAgQ19GVU5ETz0kKF9jIHNldGFiIDIz\nNSkKICBDX0NJTlpBPSQoX2Mgc2V0YWYgMjQwKTsgQ19CUkFOQ089JChfYyBz\nZXRhZiAxNSkKICBDX1ZFUkRFPSQoX2Mgc2V0YWYgMik7ICAgQ19WRVJNRUxI\nTz0kKF9jIHNldGFmIDEpCiAgQ19NQUdFTlRBPSQoX2Mgc2V0YWYgNSk7IENf\nQU1BUkVMTz0kKF9jIHNldGFmIDMpCiAgQ19QT05UQT0kKF9jIHNldGFmIDIz\nNSkKCiAgX3BzMV9naXQoKSB7CiAgICBfUFMxX1JBTU89IiIKICAgIGxvY2Fs\nIHNhaWRhIHJhbW8KICAgIHNhaWRhPSQoZ2l0IHN0YXR1cyAtLXBvcmNlbGFp\nbj12MiAtLWJyYW5jaCAtLXVudHJhY2tlZC1maWxlcz1ubyAyPi9kZXYvbnVs\nbCkgfHwgcmV0dXJuCiAgICByYW1vPSQoc2VkIC1uICdzL14jIGJyYW5jaC5o\nZWFkIC8vcCcgPDw8IiRzYWlkYSIpCiAgICBbWyAkcmFtbyA9PSAiKGRldGFj\naGVkKSIgXV0gJiYgcmFtbz0kKGdpdCByZXYtcGFyc2UgLS1zaG9ydCBIRUFE\nIDI+L2Rldi9udWxsKQogICAgcmFtbz0ke3JhbW8vL1tcJFxgXFxdL30KICAg\nIGlmICgoR0lUX1NVSk8pKSAmJiBncmVwIC1xdiAnXiMnIDw8PCIkc2FpZGEi\nOyB0aGVuCiAgICAgIF9QUzFfUkFNTz0iJHtDX0FNQVJFTE99JHtyYW1vfSoi\nCiAgICBlbHNlCiAgICAgIF9QUzFfUkFNTz0iJHtDX01BR0VOVEF9JHtyYW1v\nfSIKICAgIGZpCiAgfQoKICBfcHMxX21vbnRhcigpIHsKICAgIGxvY2FsIHJj\nPSQ/CiAgICBsb2NhbCBjb3I9JENfVkVSREUgZXNxCiAgICAoKHJjKSkgJiYg\nY29yPSRDX1ZFUk1FTEhPCgogICAgcHJpbnRmICdcMDMzXTA7JXNAJXM6JXNc\nMDA3JyAiJFVTRVIiICIke0hPU1ROQU1FJSUuKn0iICIke1BXRC8jJEhPTUUv\nfn0iCgogICAgZXNxPSIke0NfRlVORE99JHtjb3J9JHtJQ09ORX0gJHtDX0NJ\nTlpBfSR7U0VQfSAke0NfQkxEfSR7Q19CUkFOQ099JHtOT01FfSAke0NfQ0lO\nWkF9JHtTRVB9ICR7Q19BTUFSRUxPfVx3ICIKCiAgICBfcHMxX2dpdAogICAg\nW1sgLW4gJF9QUzFfUkFNTyBdXSAmJiBlc3ErPSIke0NfQ0lOWkF9JHtTRVB9\nICR7Q19NQUdFTlRBfSR7R0lUX0lDT05FfSAke19QUzFfUkFNT30gIgogICAg\nZXNxKz0iJHtDX1JTVH0ke0NfUE9OVEF9JHtQT05UQX0ke0NfUlNUfSIKCiAg\nICBQUzE9IiR7ZXNxfSAiCiAgfQoKICBQUk9NUFRfQ09NTUFORD1fcHMxX21v\nbnRhcgp9CgpwczFfcG93ZXJsaW5lCgojID09PT09PT09PT09PT09PT09PT09\nPT09PT09PT09PQojIEFsaWFzZXMgKGJhc2UpCiMgPT09PT09PT09PT09PT09\nPT09PT09PT09PT09PT09CmlmIFsgLXggL3Vzci9iaW4vZGlyY29sb3JzIF07\nIHRoZW4KICAgIGV2YWwgIiQoZGlyY29sb3JzIC1iIDI+L2Rldi9udWxsKSIK\nICAgIGFsaWFzIGxzPSdscyAtLWNvbG9yPWF1dG8nCiAgICBhbGlhcyBncmVw\nPSdncmVwIC0tY29sb3I9YXV0bycKZmkKCmFsaWFzIGxsPSdscyAtYWxGJwph\nbGlhcyBsYT0nbHMgLUEnCmFsaWFzIGw9J2xzIC1DRicKYWxpYXMgaDE9J2xz\nZCAtWCcKYWxpYXMgaDI9J2xzZCAtYScKYWxpYXMgaDM9J2xzZCAtLXRyZWUn\nCgojID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQojIEFsaWFzZXMg\nKHNlZ3VyYW7Dp2EpCiMgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09\nCmFsaWFzIHJtPSdybSAtaScKYWxpYXMgY3A9J2NwIC1pJwphbGlhcyBtdj0n\nbXYgLWknCgojID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQojIEFs\naWFzZXMgKGF0YWxob3Mgw7p0ZWlzKQojID09PT09PT09PT09PT09PT09PT09\nPT09PT09PT09PQphbGlhcyBkZj0nZGYgLWgnCmFsaWFzIGR1PSdkdSAtaCcK\nYWxpYXMgaD0naGlzdG9yeScKYWxpYXMgYz0nY2xlYXInCmFsaWFzIGU9J2V4\naXQnCgojID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQojIE5hdmVn\nYcOnw6NvIHLDoXBpZGEKIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09\nPT0KYWxpYXMgLi49J2NkIC4uJwphbGlhcyAuLi49J2NkIC4uLy4uJwphbGlh\ncyAuLi4uPSdjZCAuLi8uLi8uLicKCiMjIyMjIyMjIyMjIyMgRnVuw6fDo28g\ncGVyc29uYWxpemFkYSBwYXJhIGNkCmNkKCkgewogICAgaWYgWyAiJDEiID09\nICIuLiIgXTsgdGhlbgogICAgICAgIGJ1aWx0aW4gY2QgLi4gJiYgbHMKICAg\nIGVsaWYgWyAtbiAiJDEiIF07IHRoZW4KICAgICAgICBidWlsdGluIGNkICIk\nMSIgJiYgbHMKICAgIGVsc2UKICAgICAgICBidWlsdGluIGNkICYmIGxzCiAg\nICBmaQp9CgojID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQojIEdp\ndCAoYXRhbGhvcykKIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0K\nYWxpYXMgZ2l0YT0nZ2l0IGFkZCAuJwphbGlhcyBnaXRjPSdnaXQgY29tbWl0\nIC1tJwphbGlhcyBnaXRwPSdnaXQgcHVzaCcKCiMgPT09PT09PT09PT09PT09\nPT09PT09PT09PT09PT09CiMgVXRpbGlkYWRlcyBleHRyYXMKIyA9PT09PT09\nPT09PT09PT09PT09PT09PT09PT09PT0KCiMgRW52aWFyIHNhw61kYSBwYXJh\nIHRlcm1iaW4KYWxpYXMgdGI9Im5jIHRlcm1iaW4uY29tIDk5OTkgMj4vZGV2\nL251bGwgfHwgZWNobyAnRmFsaGEgYW8gY29uZWN0YXIgY29tIHRlcm1iaW4n\nIgoKIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KIyBGdW7Dp8O1\nZXMgw7p0ZWlzCiMgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Cgpl\neHRyYWN0KCkgewogICAgaWYgWyAtZiAiJDEiIF07IHRoZW4KICAgICAgICBj\nYXNlICIkMSIgaW4KICAgICAgICAgICAgKi50YXIuZ3opIHRhciB4emYgIiQx\nIiA7OwogICAgICAgICAgICAqLnRhci5iejIpIHRhciB4amYgIiQxIiA7Owog\nICAgICAgICAgICAqLnppcCkgdW56aXAgIiQxIiA7OwogICAgICAgICAgICAq\nLnJhcikgdW5yYXIgeCAiJDEiIDs7CiAgICAgICAgICAgICouN3opIDd6IHgg\nIiQxIiA7OwogICAgICAgICAgICAqKSBlY2hvICJGb3JtYXRvIG7Do28gc3Vw\nb3J0YWRvIiA7OwogICAgICAgIGVzYWMKICAgIGVsc2UKICAgICAgICBlY2hv\nICJBcnF1aXZvIGludsOhbGlkbyIKICAgIGZpCn0KCmdlbnBhc3N3ZCgpIHsK\nICAgIGxvY2FsIFBXRExFTj0kezE6LTMyfQogICAgdHIgLWRjIEEtWmEtejAt\nOV8gPC9kZXYvdXJhbmRvbSB8IGhlYWQgLWMgJHtQV0RMRU59CiAgICBlY2hv\nCn0KCnh0b3AoKSB7CiAgICBsb2NhbCBOPSR7MTotMTB9CiAgICBoaXN0b3J5\nIHwgYXdrICd7YVskMl0rKyB9IEVORHtmb3IoaSBpbiBhKXtwcmludCBhW2ld\nICIgIiBpfX0nIHwgc29ydCAtcm4gfCBoZWFkIC1uICROCn0KCiMjIyMjIyMj\nIyMjIyMgQ3JlYXRlIERpcmVjdG9yeSBhbmQgRW50ZXIgSXQKbWtjZCgpIHsK\nICAgIG1rZGlyIC1wICIkMSIgJiYgY2QgIiQxIjsKfQoKIyMjIyMjIyMjIyMj\nIyBTZWFyY2ggRmlsZXMgYnkgTmFtZQpzZWFyY2goKSB7CiAgICBmaW5kIC4g\nLXR5cGUgZiAtbmFtZSAiJDEiIDI+L2Rldi9udWxsOwp9CgojIyMjIyMjIyMj\nIyMjIExpc3QgTGFyZ2VzdCBGaWxlcy9EaXJlY3RvcmllcyBpbiBDdXJyZW50\nIERpcmVjdG9yeQpiaWdnZXN0KCkgewogICAgZHUgLXNoICogMj4vZGV2L251\nbGwgfCBzb3J0IC1yaCB8IGhlYWQgLSR7MTotMTB9Owp9CgojIyMjIyMjIyMj\nIyMjIENyZWF0ZSBCYWNrdXAgd2l0aCBUaW1lc3RhbXAKYmFrKCkgewogICAg\nY3AgIiQxInssLmJhay4kKGRhdGUgKyVZJW0lZCVIJU0lUyl9Owp9CgojIyMj\nIyMjIyMjIyMjIENoZWNrIGlmIFBvcnQgaXMgaW4gVXNlCnBvcnRjaGVjaygp\nIHsKICAgIHNzIC10dWxhbnAgMj4vZGV2L251bGwgfCBncmVwICI6JDEgIiB8\nfCBlY2hvICJQb3J0ICQxIGlzIGZyZWUiOwp9CgojID09PT09PT09PT09PT09\nPT09PT09PT09PT09PT09PQojIEFsZXJ0CiMgPT09PT09PT09PT09PT09PT09\nPT09PT09PT09PT09CmFsaWFzIGFsZXJ0PSdub3RpZnktc2VuZCAtLXVyZ2Vu\nY3k9bG93IC1pICIkKFsgJD8gPSAwIF0gJiYgZWNobyB0ZXJtaW5hbCB8fCBl\nY2hvIGVycm9yKSIgIiQoaGlzdG9yeSB8IHRhaWwgLW4xIHwgc2VkIC1lICdc\nJydzL15ccypbMC05XVwrXHMqLy87cy9bOyZ8XVxzKmFsZXJ0JC8vJ1wnJyki\nJwoKIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KIyBBcnF1aXZv\ncyBleHRlcm5vcwojID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQpb\nIC1mIH4vLmJhc2hfYWxpYXNlcyBdICYmIC4gfi8uYmFzaF9hbGlhc2VzCgpp\nZiAhIHNob3B0IC1vcSBwb3NpeDsgdGhlbgogICAgWyAtZiAvdXNyL3NoYXJl\nL2Jhc2gtY29tcGxldGlvbi9iYXNoX2NvbXBsZXRpb24gXSAmJiAuIC91c3Iv\nc2hhcmUvYmFzaC1jb21wbGV0aW9uL2Jhc2hfY29tcGxldGlvbgogICAgWyAt\nZiAvZXRjL2Jhc2hfY29tcGxldGlvbiBdICYmIC4gL2V0Yy9iYXNoX2NvbXBs\nZXRpb24KZmkK\n","encoding":"base64"}
+# ~/.bashrc
+# ==============================
+# Execução apenas interativa
+# ==============================
+case $- in
+    *i*) ;;
+      *) return;;
+esac
+
+# ==============================
+# Histórico
+# ==============================
+HISTCONTROL=ignoreboth
+HISTSIZE=1000
+HISTFILESIZE=2000
+
+shopt -s histappend
+shopt -s checkwinsize
+
+# ==============================
+# Ambiente
+# ==============================
+[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/bash lesspipe)"
+
+if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
+    debian_chroot=$(< /etc/debian_chroot)
+fi
+
+# ==============================
+# Prompt (PS1) - Powerline WhoFoss
+# ==============================
+ps1_powerline() {
+  NOME="WHOFOSS"; GIT_SUJO=0; PROMPT_DIRTRIM=3
+  ICONE=$'\uf306'; SEP=$'\ue0b1'; GIT_ICONE=$'\ue0a0'; PONTA=$'\ue0b0'
+
+  _c() { printf '\001%s\002' "$(tput "$@")"; }
+  C_RST=$(_c sgr0);        C_BLD=$(_c bold);        C_FUNDO=$(_c setab 235)
+  C_CINZA=$(_c setaf 240); C_BRANCO=$(_c setaf 15)
+  C_VERDE=$(_c setaf 2);   C_VERMELHO=$(_c setaf 1)
+  C_MAGENTA=$(_c setaf 5); C_AMARELO=$(_c setaf 3)
+  C_PONTA=$(_c setaf 235)
+
+  _ps1_git() {
+    _PS1_RAMO=""
+    local saida ramo
+    saida=$(git status --porcelain=v2 --branch --untracked-files=no 2>/dev/null) || return
+    ramo=$(sed -n 's/^# branch.head //p' <<<"$saida")
+    [[ $ramo == "(detached)" ]] && ramo=$(git rev-parse --short HEAD 2>/dev/null)
+    ramo=${ramo//[\$\`\\]/}
+    if ((GIT_SUJO)) && grep -qv '^#' <<<"$saida"; then
+      _PS1_RAMO="${C_AMARELO}${ramo}*"
+    else
+      _PS1_RAMO="${C_MAGENTA}${ramo}"
+    fi
+  }
+
+  _ps1_montar() {
+    local rc=$?
+    local cor=$C_VERDE esq
+    ((rc)) && cor=$C_VERMELHO
+
+    printf '\033]0;%s@%s:%s\007' "$USER" "${HOSTNAME%%.*}" "${PWD/#$HOME/~}"
+
+    esq="${C_FUNDO}${cor}${ICONE} ${C_CINZA}${SEP} ${C_BLD}${C_BRANCO}${NOME} ${C_CINZA}${SEP} ${C_AMARELO}\w "
+
+    _ps1_git
+    [[ -n $_PS1_RAMO ]] && esq+="${C_CINZA}${SEP} ${C_MAGENTA}${GIT_ICONE} ${_PS1_RAMO} "
+    esq+="${C_RST}${C_PONTA}${PONTA}${C_RST}"
+
+    PS1="${esq} "
+  }
+
+  PROMPT_COMMAND=_ps1_montar
+}
+
+ps1_powerline
+
+# ==============================
+# Aliases (base)
+# ==============================
+if [ -x /usr/bin/dircolors ]; then
+    eval "$(dircolors -b 2>/dev/null)"
+    alias ls='ls --color=auto'
+    alias grep='grep --color=auto'
+fi
+
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias h1='lsd -X'
+alias h2='lsd -a'
+alias h3='lsd --tree'
+
+# ==============================
+# Aliases (segurança)
+# ==============================
+alias rm='rm -i'
+alias cp='cp -i'
+alias mv='mv -i'
+
+# ==============================
+# Aliases (atalhos úteis)
+# ==============================
+alias df='df -h'
+alias du='du -h'
+alias h='history'
+alias c='clear'
+alias e='exit'
+
+# ==============================
+# Navegação rápida
+# ==============================
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+
+############# Função personalizada para cd
+cd() {
+    if [ "$1" == ".." ]; then
+        builtin cd .. && ls
+    elif [ -n "$1" ]; then
+        builtin cd "$1" && ls
+    else
+        builtin cd && ls
+    fi
+}
+
+# ==============================
+# Git (atalhos)
+# ==============================
+alias gita='git add .'
+alias gitc='git commit -m'
+alias gitp='git push'
+
+# ==============================
+# Utilidades extras
+# ==============================
+
+# Enviar saída para termbin
+alias tb="nc termbin.com 9999 2>/dev/null || echo 'Falha ao conectar com termbin'"
+
+# ==============================
+# Funções úteis
+# ==============================
+
+extract() {
+    if [ -f "$1" ]; then
+        case "$1" in
+            *.tar.gz) tar xzf "$1" ;;
+            *.tar.bz2) tar xjf "$1" ;;
+            *.zip) unzip "$1" ;;
+            *.rar) unrar x "$1" ;;
+            *.7z) 7z x "$1" ;;
+            *) echo "Formato não suportado" ;;
+        esac
+    else
+        echo "Arquivo inválido"
+    fi
+}
+
+genpasswd() {
+    local PWDLEN=${1:-32}
+    tr -dc A-Za-z0-9_ </dev/urandom | head -c ${PWDLEN}
+    echo
+}
+
+xtop() {
+    local N=${1:-10}
+    history | awk '{a[$2]++ } END{for(i in a){print a[i] " " i}}' | sort -rn | head -n $N
+}
+
+############# Create Directory and Enter It
+mkcd() {
+    mkdir -p "$1" && cd "$1";
+}
+
+############# Search Files by Name
+search() {
+    find . -type f -name "$1" 2>/dev/null;
+}
+
+############# List Largest Files/Directories in Current Directory
+biggest() {
+    du -sh * 2>/dev/null | sort -rh | head -${1:-10};
+}
+
+############# Create Backup with Timestamp
+bak() {
+    cp "$1"{,.bak.$(date +%Y%m%d%H%M%S)};
+}
+
+############# Check if Port is in Use
+portcheck() {
+    ss -tulanp 2>/dev/null | grep ":$1 " || echo "Port $1 is free";
+}
+
+# ==============================
+# Alert
+# ==============================
+alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history | tail -n1 | sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
+
+# ==============================
+# Arquivos externos
+# ==============================
+[ -f ~/.bash_aliases ] && . ~/.bash_aliases
+
+if ! shopt -oq posix; then
+    [ -f /usr/share/bash-completion/bash_completion ] && . /usr/share/bash-completion/bash_completion
+    [ -f /etc/bash_completion ] && . /etc/bash_completion
+fi

@@ -1,1 +1,25 @@
-{"sha":"2fd39b4313eff242318b97b03922ef4a5b4b3577","node_id":"B_kwDORzZs2toAKDJmZDM5YjQzMTNlZmYyNDIzMThiOTdiMDM5MjJlZjRhNWI0YjM1Nzc","size":437,"url":"https://api.github.com/repos/WhoFoss/preset/git/blobs/2fd39b4313eff242318b97b03922ef4a5b4b3577","content":"IS0tLS0tLS0geHRlcm0uCiEgQXDDs3MgbW9kaWZpY2HDp8OjbyBleGVjdXRh\ncjogCiEgIHhyZGIgLW1lcmdlICR7SE9NRX0vLlhyZXNvdXJzZXMKCiEgQ29y\nIGRlIGZ1bmRvCnh0ZXJtKmJhY2tncm91bmQ6IGJsYWNrCgohIENvciBkbyBU\nZXh0bwp4dGVybSpmb3JlZ3JvdW5kOiBncmF5CgohIFRpcG8gZGEgZm9udGUg\nZSBUYW1hbmhvCnh0ZXJtKmZhY2VOYW1lOiB0ZXJtaW51czpwaXhlbHNpemU9\nMjUKCiEgQXRpdmFyIGJhcnJhIGRlIHJvbGFnZW0uCnh0ZXJtKnJpZ2h0U2Ny\nb2xsQmFyOiB0cnVlCnh0ZXJtKlNjcm9sbEJhcjogdHJ1ZQoKISBDdXJzb3Ig\nUGlzY2FuZG8KeHRlcm0qY3Vyc29yQmxpbms6IHRydWUKCiEgVXNhZG8gbm8g\nbmFubyA7KQp4dGVybSptZXRhU2VuZHNFc2NhcGU6IHRydWUKCiEgQy1DIEMt\nVgpYVGVybSpzZWxlY3RUb0NsaXBib2FyZDogdHJ1ZQo=\n","encoding":"base64"}
+!------- xterm.
+! Após modificação executar: 
+!  xrdb -merge ${HOME}/.Xresourses
+
+! Cor de fundo
+xterm*background: black
+
+! Cor do Texto
+xterm*foreground: gray
+
+! Tipo da fonte e Tamanho
+xterm*faceName: terminus:pixelsize=25
+
+! Ativar barra de rolagem.
+xterm*rightScrollBar: true
+xterm*ScrollBar: true
+
+! Cursor Piscando
+xterm*cursorBlink: true
+
+! Usado no nano ;)
+xterm*metaSendsEscape: true
+
+! C-C C-V
+XTerm*selectToClipboard: true
