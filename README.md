@@ -19,20 +19,16 @@ preset/
 │   ├── .bashrc                  # PS1 powerline WhoFoss + aliases
 │   ├── .nanorc
 │   └── .Xresources
-├── config/                      # copiados para ~/.config/
-│   ├── fastfetch/
-│   │   ├── config.jsonc
-│   │   └── logo.txt
-│   ├── gtk-3.0/
-│   │   └── gtk.css
-│   └── kitty/
-│       ├── kitty.conf
-│       ├── current-theme.conf
-│       └── Adwaita dark.conf
-└── tinyfetch/                   # ferramenta independente
-    ├── tinyfetch
-    ├── readme.md
-    └── assets/images/
+└── config/                      # copiados para ~/.config/
+    ├── fastfetch/
+    │   ├── config.jsonc
+    │   └── logo.txt
+    ├── gtk-3.0/
+    │   └── gtk.css
+    └── kitty/
+        ├── kitty.conf
+        ├── current-theme.conf
+        └── Adwaita dark.conf
 ```
 
 ## PS1
