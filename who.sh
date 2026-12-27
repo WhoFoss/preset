@@ -474,32 +474,19 @@ font_gnome_terminal() {
     _config "GNOME Terminal font and cursor"
 }
 
-# Apply the Papirus-Dark icon theme in XFCE.
+# Apply the Papirus-Dark icon theme in GNOME.
 icons_apply() {
     local theme="Papirus-Dark"
-    local bus current
+    local schema="org.gnome.desktop.interface"
 
-    command -v xfconf-query &>/dev/null || return 0
-    if [[ ! -d "/usr/share/icons/${theme}" && ! -d "${HOME}/.icons/${theme}" && ! -d "${HOME}/.local/share/icons/${theme}" ]]; then
-        return 0
-    fi
+    command -v gsettings &>/dev/null || return 10
+    [[ -d "/usr/share/icons/${theme}" ]] || die "Icon theme not installed: ${theme}"
 
-    if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
-        bus="/run/user/${UID}/bus"
-        if [[ ! -S "$bus" ]]; then
-            printf "Icons %s: no graphical session found; apply later.\n" "$theme"
-            return 0
-        fi
-        export DBUS_SESSION_BUS_ADDRESS="unix:path=${bus}"
-    fi
-
-    current=$(xfconf-query -c xsettings -p /Net/IconThemeName 2>/dev/null || true)
-
-    if [[ "$current" == "$theme" ]]; then
+    if [[ "$(gsettings get "$schema" icon-theme)" == "'${theme}'" ]]; then
         return 10
     fi
 
-    xfconf-query -c xsettings -p /Net/IconThemeName --create -t string -s "$theme"
+    gsettings set "$schema" icon-theme "$theme"
     _config "icons ${theme}"
 }
 
@@ -593,7 +580,7 @@ main() {
         step "$label" as_user download "${kitty_configs[$label]}" "${HOME}/.config/kitty/${label}"
     done
     # step "gtk.css" as_user get_gtk_css
-    # step "icons" as_user icons_apply
+    step "icons" as_user icons_apply
     step "kitty" as_user kitty_install
     step "flatpaks" flatpak_install
     step "AB Download Manager" as_user abdm_install
