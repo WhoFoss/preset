@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Template proudly created by (Shell-Base)
 
 #-----------HEADER-------------------------------------------------------------|
 # AUTHOR            : WhoFoss
@@ -543,7 +542,7 @@ main() {
     step "config.jsonc" as_user download "$fastfetch_cfg" "${HOME}/.config/fastfetch/config.jsonc"
     step "logo.txt" as_user download "$fastfetch_logo" "${HOME}/.config/fastfetch/logo.txt"
     step "Nerd Font" as_user font_install
-    step "gnome-terminal" as_user font_gnome_terminal
+    step "terminal font" as_user font_gnome_terminal
     for label in "${!dotfiles[@]}"; do
         step ".${label}" as_user download "${dotfiles[$label]}" "${HOME}/.${label}"
     done
