@@ -8,9 +8,9 @@ trap 'printf "Falha na linha %s: %s\n" "$LINENO" "$BASH_COMMAND" >&2' ERR
 
 base="https://raw.githubusercontent.com/WhoFoss/preset/refs/heads/main"
 abdm_script="https://raw.githubusercontent.com/amir1376/ab-download-manager/master/scripts/install.sh"
-gtk_css="${base}/.config/gtk-3.0/gtk.css"
-fastfetch_cfg="${base}/.config/fastfetch/config.jsonc"
-fastfetch_logo="${base}/.config/fastfetch/logo.txt"
+gtk_css="${base}/config/gtk-3.0/gtk.css"
+fastfetch_cfg="${base}/config/fastfetch/config.jsonc"
+fastfetch_logo="${base}/config/fastfetch/logo.txt"
 
 # Cores e estilos (tput).
 negrito=$(tput bold 2>/dev/null || true)
@@ -31,15 +31,16 @@ dirs_desktop=(
 
 # Dotfiles baixados para o HOME.
 declare -A dotfiles=(
-    [nanorc]="${base}/files/.nanorc"
-    [bashrc]="${base}/files/.bashrc"
+    [nanorc]="${base}/dotfiles/.nanorc"
+    [bashrc]="${base}/dotfiles/.bashrc"
+    [Xresources]="${base}/dotfiles/.Xresources"
 )
 
 # Configs do kitty.
 declare -A kitty_configs=(
-    [kitty.conf]="${base}/kitty/kitty.conf"
-    [current-theme.conf]="${base}/kitty/current-theme.conf"
-    ["Adwaita dark.conf"]="${base}/kitty/Adwaita%20dark.conf"
+    [kitty.conf]="${base}/config/kitty/kitty.conf"
+    [current-theme.conf]="${base}/config/kitty/current-theme.conf"
+    ["Adwaita dark.conf"]="${base}/config/kitty/Adwaita%20dark.conf"
 )
 
 # Flatpaks (nome amigável -> id).
