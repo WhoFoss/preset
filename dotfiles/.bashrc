@@ -58,13 +58,15 @@ ps1_powerline() {
     local rc=$?
     local cor=$C_VERDE esq
     ((rc)) && cor=$C_VERMELHO
+    local sep=$C_CINZA nome=$C_BRANCO
+    ((rc)) && sep=$C_VERMELHO nome=$C_VERMELHO
 
     printf '\033]0;%s@%s:%s\007' "$USER" "${HOSTNAME%%.*}" "${PWD/#$HOME/~}"
 
-    esq="${C_FUNDO}${cor}${ICONE} ${cor}${SEP} ${C_BLD}${cor}${NOME} ${cor}${SEP} ${C_AMARELO}\w "
+    esq="${C_FUNDO}${cor}${ICONE} ${sep}${SEP} ${C_BLD}${nome}${NOME} ${sep}${SEP} ${C_AMARELO}\w "
 
     _ps1_git
-    [[ -n $_PS1_RAMO ]] && esq+="${cor}${SEP} ${C_MAGENTA}${GIT_ICONE} ${_PS1_RAMO} "
+    [[ -n $_PS1_RAMO ]] && esq+="${sep}${SEP} ${C_MAGENTA}${GIT_ICONE} ${_PS1_RAMO} "
     esq+="${C_RST}${C_PONTA}${PONTA}${C_RST}"
 
     PS1="${esq} "
