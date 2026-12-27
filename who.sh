@@ -593,7 +593,7 @@ main() {
         step "$label" as_user download "${kitty_configs[$label]}" "${HOME}/.config/kitty/${label}"
     done
     # step "gtk.css" as_user get_gtk_css
-    step "icons" as_user icons_apply
+    # step "icons" as_user icons_apply
     step "kitty" as_user kitty_install
     step "flatpaks" flatpak_install
     step "AB Download Manager" as_user abdm_install
