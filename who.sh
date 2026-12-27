@@ -352,11 +352,11 @@ flatpak_install() {
     printf "  %s\n" "${missing[@]}"
     printf "\n"
 
-    flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
     for name in "${missing[@]}"; do
         _install "$name"
-        flatpak install -y flathub "${flatpaks[$name]}"
+        flatpak install --system -y flathub "${flatpaks[$name]}"
     done
 }
 
