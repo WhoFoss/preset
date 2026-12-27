@@ -1,30 +1,30 @@
 #!/usr/bin/env bash
-# Template orgulhosamente criado por (Shell-Base)
+# Template proudly created by (Shell-Base)
 
 #-----------HEADER-------------------------------------------------------------|
-# AUTOR             : WhoFoss
+# AUTHOR            : WhoFoss
 # HOMEPAGE          : https://github.com/WhoFoss/preset
-# DATA-DE-CRIAÇÃO   : 2026-10-16
-# PROGRAMA          : preset (who.sh)
-# VERSÃO            : 2.0
-# LICENÇA           : GPL3
-# PEQUENA-DESCRIÇÃO : Instalador do preset WhoFoss para Debian: dotfiles,
-#                     PS1 powerline, Nerd Font, aplicativos e debloat.
+# CREATION DATE     : 2026-10-16
+# PROGRAM           : preset (who.sh)
+# VERSION           : 2.0
+# LICENSE           : GPL3
+# DESCRIPTION       : WhoFoss preset installer for Debian: dotfiles,
+#                     powerline PS1, Nerd Font, apps and debloat.
 #
 # CHANGELOG :
 #
 # 2026-12-27 - WhoFoss
-# - Organização do repositório em dotfiles/ e config/.
-# - PS1 powerline com ícone Debian e ponta no fundo; Nerd Font e cursor bloco
-#   no GNOME Terminal.
+# - Reorganized repository into dotfiles/ and config/.
+# - Powerline PS1 with Debian icon and background-colored tip; Nerd Font and
+#   block cursor in GNOME Terminal.
 #
 #------------------------------------------------------------------------------|
 
 set -Eeuo pipefail
 export FLATPAK_FANCY_OUTPUT=0
-trap 'printf "Falha na linha %s: %s\n" "$LINENO" "$BASH_COMMAND" >&2' ERR
+trap 'printf "Error at line %s: %s\n" "$LINENO" "$BASH_COMMAND" >&2' ERR
 
-#--------------------------------- VARIÁVEIS ---------------------------------->
+#--------------------------------- VARIABLES ----------------------------------->
 
 base="https://raw.githubusercontent.com/WhoFoss/preset/refs/heads/main"
 abdm_script="https://raw.githubusercontent.com/amir1376/ab-download-manager/master/scripts/install.sh"
@@ -32,7 +32,7 @@ gtk_css="${base}/config/gtk-3.0/gtk.css"
 fastfetch_cfg="${base}/config/fastfetch/config.jsonc"
 fastfetch_logo="${base}/config/fastfetch/logo.txt"
 
-# Cores e estilos (tput).
+# Colors and styles (tput).
 negrito=$(tput bold 2>/dev/null || true)
 suave=$(tput dim 2>/dev/null || true)
 verde="${negrito}$(tput setaf 2 2>/dev/null || true)"
@@ -40,7 +40,7 @@ ciano="${negrito}$(tput setaf 6 2>/dev/null || true)"
 vermelho="${negrito}$(tput setaf 1 2>/dev/null || true)"
 fecha=$(tput sgr0 2>/dev/null || true)
 
-# Pastas onde ficam os atalhos .desktop (nativo, flatpak e snap).
+# Directories holding .desktop shortcuts (native, flatpak and snap).
 dirs_desktop=(
     /usr/share/applications
     "${HOME}/.local/share/applications"
@@ -49,21 +49,21 @@ dirs_desktop=(
     /var/lib/snapd/desktop/applications
 )
 
-# Dotfiles baixados para o HOME.
+# Dotfiles downloaded to HOME.
 declare -A dotfiles=(
     [nanorc]="${base}/dotfiles/.nanorc"
     [bashrc]="${base}/dotfiles/.bashrc"
     [Xresources]="${base}/dotfiles/.Xresources"
 )
 
-# Configs do kitty.
+# Kitty configs.
 declare -A kitty_configs=(
     [kitty.conf]="${base}/config/kitty/kitty.conf"
     [current-theme.conf]="${base}/config/kitty/current-theme.conf"
     ["Adwaita dark.conf"]="${base}/config/kitty/Adwaita%20dark.conf"
 )
 
-# Flatpaks (nome amigável -> id).
+# Flatpaks (friendly name -> id).
 declare -A flatpaks=(
     [Thunderbird]="org.mozilla.thunderbird_esr"
     [KeepassXC]="org.keepassxc.KeePassXC"
@@ -71,7 +71,7 @@ declare -A flatpaks=(
     [Obsidian]="md.obsidian.Obsidian"
 )
 
-# Pacotes apt (pacote|comandos que indicam que já existe).
+# Apt packages (package|commands that indicate it is already installed).
 apt_pkgs=(
     "flatpak|flatpak"
     "lsd|lsd"
@@ -83,17 +83,17 @@ apt_pkgs=(
     "firefox|firefox firefox-esr"
 )
 
-# Pacotes apt a remover (aceita curingas); edite conforme o que não usa.
+# Apt packages to remove (wildcards allowed); edit to taste.
 debloat_pkgs=(
     'libreoffice*'
 )
 
-# Pastas de configuração a apagar junto com a remoção.
+# Config directories to delete along with the removal.
 debloat_cfgs=(
     "${HOME}/.config/libreoffice"
 )
 
-# Detecção dos flatpaks (nome amigável -> padrão|comandos possíveis).
+# Flatpak detection (friendly name -> pattern|possible commands).
 declare -A flatpaks_detect=(
     [Thunderbird]="thunderbird|thunderbird"
     [KeepassXC]="keepassxc|keepassxc"
@@ -101,26 +101,26 @@ declare -A flatpaks_detect=(
     [Obsidian]="obsidian|obsidian"
 )
 
-#------------------------------- FIM-VARIÁVEIS --------------------------------<
+#------------------------------- END-VARIABLES ---------------------------------<
 
 
-#----------------------------------- FUNÇÕES ---------------------------------->
+#---------------------------------- FUNCTIONS ---------------------------------->
 
-# --- Saída e aborto ---
+# --- Output and abort ---
 
-# Mostra item sendo baixado.
-_fetch() { printf "Baixar:%s%s%s %s%s%s\n" "$negrito" "$1" "$fecha" "$suave" "$2" "$fecha"; }
+# Show item being downloaded.
+_fetch() { printf "Fetch:%s%s%s %s%s%s\n" "$negrito" "$1" "$fecha" "$suave" "$2" "$fecha"; }
 
-# Mostra item sendo instalado.
-_install() { printf "\nInstalando %s%s%s...\n" "$ciano" "$*" "$fecha"; }
+# Show item being installed.
+_install() { printf "\nInstalling %s%s%s...\n" "$ciano" "$*" "$fecha"; }
 
-# Mostra etapa de configuração.
-_config() { printf "Configurando %s%s%s...\n" "$ciano" "$*" "$fecha"; }
+# Show configuration step.
+_config() { printf "Configuring %s%s%s...\n" "$ciano" "$*" "$fecha"; }
 
-# Mostra fim do script.
-_done() { printf "\n%sConcluído.%s\n" "$verde" "$fecha"; }
+# Show script completion.
+_done() { printf "\n%sDone.%s\n" "$verde" "$fecha"; }
 
-# Aborta com mensagem.
+# Abort with a message.
 die() {
     printf "\n%s%s%s\n" "$vermelho" "$*" "$fecha" >&2
     exit 1
@@ -128,7 +128,7 @@ die() {
 
 # --- Debloat ---
 
-# Remove os pacotes e configs listados em debloat_pkgs e debloat_cfgs.
+# Remove packages and configs listed in debloat_pkgs and debloat_cfgs.
 _debloat() {
     local padrao cfg
     local instalados=()
@@ -142,7 +142,7 @@ _debloat() {
     done
 
     if [[ "${#instalados[@]}" -gt 0 ]]; then
-        printf "\nOs pacotes a seguir serão removidos:\n%s\n\n" "${instalados[*]}"
+        printf "\nThe following packages will be removed:\n%s\n\n" "${instalados[*]}"
         sudo apt purge -y "${instalados[@]}"
         sudo apt autoremove --purge -y
     fi
@@ -150,16 +150,16 @@ _debloat() {
     for cfg in "${debloat_cfgs[@]}"; do
         if [[ -e "$cfg" ]]; then
             rm -rf "$cfg"
-            _config "remoção de ${cfg}"
+            _config "removal of ${cfg}"
         fi
     done
 
     return 0
 }
 
-# --- Detecção ---
+# --- Detection ---
 
-# Procura os comandos no PATH e em ~/.local/bin.
+# Look for commands in PATH and ~/.local/bin.
 achou_cmd() {
     local c
 
@@ -171,7 +171,7 @@ achou_cmd() {
     return 1
 }
 
-# Procura um atalho .desktop cujo nome contém o texto.
+# Look for a .desktop shortcut whose name contains the text.
 achou_desktop() {
     local achado
 
@@ -179,7 +179,7 @@ achou_desktop() {
     [[ -n "$achado" ]]
 }
 
-# Procura um flatpak cujo ID contém o texto.
+# Look for a flatpak whose ID contains the text.
 achou_flatpak() {
     local lista
 
@@ -188,7 +188,7 @@ achou_flatpak() {
     [[ "${lista,,}" == *"${1,,}"* ]]
 }
 
-# Procura um pacote apt instalado com esse nome exato.
+# Look for an installed apt package with this exact name.
 achou_apt() {
     local estado
 
@@ -196,7 +196,7 @@ achou_apt() {
     [[ "$estado" == ii* ]]
 }
 
-# Procura um snap cujo nome contém o texto.
+# Look for a snap whose name contains the text.
 achou_snap() {
     local lista
 
@@ -205,7 +205,7 @@ achou_snap() {
     [[ "${lista,,}" == *"${1,,}"* ]]
 }
 
-# Detecta em silêncio se um programa já existe (padrão + comandos possíveis).
+# Quietly detect whether a program already exists (pattern + possible commands).
 detectar() {
     local padrao="$1"
     shift
@@ -220,7 +220,7 @@ detectar() {
 
 # --- Download ---
 
-# Baixa um arquivo e sobrescreve o destino.
+# Download a file and overwrite the destination.
 baixar() {
     local url="$1"
     local destino="$2"
@@ -231,17 +231,17 @@ baixar() {
     tmp=$(mktemp)
     if ! curl -fsSL "$url" -o "$tmp"; then
         rm -f "$tmp"
-        die "Falha ao baixar: ${url}"
+        die "Failed to download: ${url}"
     fi
 
     mv "$tmp" "$destino"
     chmod 644 "$destino"
-    _fetch "$(basename "$destino")" "baixado"
+    _fetch "$(basename "$destino")" "downloaded"
 }
 
-# --- Instalação ---
+# --- Installation ---
 
-# Instala só os pacotes apt que ainda faltam (por comando ou pacote).
+# Install only missing apt packages (by command or package name).
 install_pkgs() {
     local faltando=()
     local item pkg cmds
@@ -259,13 +259,13 @@ install_pkgs() {
         return 0
     fi
 
-    printf "\nOs novos pacotes a seguir serão instalados:\n%s\n\n" "${faltando[*]}"
+    printf "\nThe following new packages will be installed:\n%s\n\n" "${faltando[*]}"
     sudo apt update && sudo apt install -y "${faltando[@]}"
 }
 
-# --- Configurações ---
+# --- Configs ---
 
-# Baixa dotfiles para o HOME.
+# Download dotfiles to HOME.
 get_dotfiles() {
     local name
 
@@ -274,7 +274,7 @@ get_dotfiles() {
     done
 }
 
-# Baixa configs do kitty.
+# Download Kitty configs.
 get_kitty_configs() {
     local name
 
@@ -283,14 +283,14 @@ get_kitty_configs() {
     done
 }
 
-# Baixa o gtk.css do painel do XFCE.
+# Download gtk.css for the XFCE panel.
 get_gtk_css() {
     baixar "$gtk_css" "${HOME}/.config/gtk-3.0/gtk.css"
 }
 
-# --- Aplicativos ---
+# --- Applications ---
 
-# Instala o kitty com o instalador oficial, se ainda não existir.
+# Install Kitty with the official installer if missing.
 kitty_install() {
     local app="${HOME}/.local/kitty.app"
     local desktop="${HOME}/.local/share/applications/kitty.desktop"
@@ -311,7 +311,7 @@ kitty_install() {
     _config "kitty"
 }
 
-# Instala só os flatpaks que ainda faltam.
+# Install only missing flatpaks.
 flatpak_install() {
     local faltando=()
     local name item padrao cmds
@@ -330,7 +330,7 @@ flatpak_install() {
         return 0
     fi
 
-    printf "\nOs novos pacotes a seguir serão instalados:\n"
+    printf "\nThe following new packages will be installed:\n"
     printf "  %s\n" "${faltando[@]}"
     printf "\n"
 
@@ -342,7 +342,7 @@ flatpak_install() {
     done
 }
 
-# Instala o fastfetch (apt; se não existir no repositório, usa o .deb do GitHub).
+# Install fastfetch (from apt, or the GitHub .deb if unavailable in repos).
 fastfetch_install() {
     local url="https://github.com/fastfetch-cli/fastfetch/releases/latest/download/fastfetch-linux-amd64.deb"
     local tmp
@@ -362,7 +362,7 @@ fastfetch_install() {
 
     if ! curl -fsSL "$url" -o "$tmp"; then
         rm -f "$tmp"
-        die "Falha ao baixar: ${url}"
+        die "Failed to download: ${url}"
     fi
 
     chmod 644 "$tmp"
@@ -376,7 +376,7 @@ get_fastfetch_config() {
     baixar "$fastfetch_logo" "${HOME}/.config/fastfetch/logo.txt"
 }
 
-# Instala o AB Download Manager com o script oficial, se ainda não existir.
+# Install AB Download Manager with the official script if missing.
 abdm_install() {
     if detectar "abdownload" ABDownloadManager abdownloadmanager; then
         return 0
@@ -387,9 +387,9 @@ abdm_install() {
     _config "ab-download-manager"
 }
 
-# --- Fontes e tema ---
+# --- Fonts and theme ---
 
-# Instala a JetBrainsMono Nerd Font em ~/.local/share/fonts.
+# Install JetBrainsMono Nerd Font into ~/.local/share/fonts.
 fonte_instalar() {
     local dir="${HOME}/.local/share/fonts/JetBrainsMonoNerd"
     local url="https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip"
@@ -404,17 +404,17 @@ fonte_instalar() {
 
     if ! curl -fsSL "$url" -o "$tmp"; then
         rm -f "$tmp"
-        die "Falha ao baixar: ${url}"
+        die "Failed to download: ${url}"
     fi
 
     mkdir -p "$dir"
     unzip -qo "$tmp" -d "$dir"
     rm -f "$tmp"
     fc-cache -f "$dir"
-    _config "fonte JetBrainsMono Nerd Font"
+    _config "JetBrainsMono Nerd Font"
 }
 
-# Define a Nerd Font como fonte do xfce4-terminal.
+# Set Nerd Font as the xfce4-terminal font.
 fonte_terminal() {
     local fonte="JetBrainsMono Nerd Font Mono 10"
     local rc="${HOME}/.config/xfce4/terminal/terminalrc"
@@ -431,10 +431,10 @@ fonte_terminal() {
         sed -i "/^\[Configuration\]/a FontUseSystem=FALSE\nFontName=${fonte}" "$rc"
     fi
 
-    _config "fonte do xfce4-terminal"
+    _config "xfce4-terminal font"
 }
 
-# Define a Nerd Font e cursor bloco no GNOME Terminal.
+# Set Nerd Font and block cursor in GNOME Terminal.
 fonte_gnome_terminal() {
     command -v gsettings &>/dev/null || return 0
     command -v gnome-terminal &>/dev/null || return 0
@@ -447,10 +447,10 @@ fonte_gnome_terminal() {
     gsettings set "$schema" use-system-font false
     gsettings set "$schema" font "JetBrainsMono Nerd Font 12"
     gsettings set "$schema" cursor-shape "block"
-    _config "fonte e cursor do gnome-terminal"
+    _config "GNOME Terminal font and cursor"
 }
 
-# Aplica o tema de ícones Papirus-Dark no XFCE.
+# Apply the Papirus-Dark icon theme in XFCE.
 icones_aplicar() {
     local tema="Papirus-Dark"
     local bus atual
@@ -463,7 +463,7 @@ icones_aplicar() {
     if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
         bus="/run/user/${UID}/bus"
         if [[ ! -S "$bus" ]]; then
-            printf "Ícones %s: sessão gráfica não encontrada; aplique depois.\n" "$tema"
+            printf "Icons %s: no graphical session found; apply later.\n" "$tema"
             return 0
         fi
         export DBUS_SESSION_BUS_ADDRESS="unix:path=${bus}"
@@ -476,34 +476,34 @@ icones_aplicar() {
     fi
 
     xfconf-query -c xsettings -p /Net/IconThemeName --create -t string -s "$tema"
-    _config "ícones ${tema}"
+    _config "icons ${tema}"
 }
 
-# --- Verificações ---
+# --- Checks ---
 
-# Verifica se o script roda como usuário comum e se o sudo existe.
+# Ensure the script runs as a regular user and sudo is available.
 nao_root() {
     if [[ "$UID" -eq 0 ]]; then
-        die "Não rode como root; rode como usuário comum (o sudo é pedido quando preciso)."
+        die "Do not run as root; run as a regular user (sudo is requested when needed)."
     fi
 
     if ! command -v sudo &>/dev/null; then
-        die "sudo não encontrado."
+        die "sudo not found."
     fi
 }
 
-#--------------------------------- FIM-FUNÇÕES --------------------------------<
+#-------------------------------- END-FUNCTIONS --------------------------------<
 
 
-#---------------------------------- TESTES ------------------------------------>
+#----------------------------------- TESTS ------------------------------------->
 
 nao_root
 
-#--------------------------------- FIM-TESTES ---------------------------------<
+#--------------------------------- END-TESTS -----------------------------------<
 
-# Programa começa aqui :)
+# Program starts here :)
 
-# Limpa a tela só se a saída for um terminal.
+# Clear the screen only when stdout is a terminal.
 if [[ -t 1 ]]; then
     tput clear
 fi

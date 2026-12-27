@@ -1,25 +1,27 @@
 # preset
 
-> Meu preset, localizado no meu HOME (Debian + GNOME / XFCE / Kitty).
+> My preset, located in my HOME (Debian + GNOME / XFCE / Kitty).
 
-## Instalação
+## Install
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/WhoFoss/preset/refs/heads/main/who.sh | bash
 ```
 
-O `who.sh` instala os pacotes, a **JetBrainsMono Nerd Font** (necessária para os ícones da PS1), configura a fonte/cursor do GNOME Terminal e do XFCE Terminal, e baixa os dotfiles e configs abaixo para o `$HOME`.
+`who.sh` installs packages and the **JetBrainsMono Nerd Font** (required for the
+PS1 icons), configures GNOME Terminal and XFCE Terminal font/cursor, and
+downloads the dotfiles and configs below into `$HOME`.
 
-## Estrutura
+## Layout
 
 ```text
 preset/
-├── who.sh                       # instalador (mantido na raiz)
-├── dotfiles/                    # copiados para ~/
-│   ├── .bashrc                  # PS1 powerline WhoFoss + aliases
+├── who.sh                       # installer (kept at root)
+├── dotfiles/                    # copied to ~/
+│   ├── .bashrc                  # WhoFoss powerline PS1 + aliases
 │   ├── .nanorc
 │   └── .Xresources
-├── config/                      # copiados para ~/.config/
+├── config/                      # copied to ~/.config/
 │   ├── fastfetch/
 │   │   ├── config.jsonc
 │   │   └── logo.txt
@@ -30,15 +32,17 @@ preset/
 │       ├── current-theme.conf
 │       └── Adwaita dark.conf
 └── templates/
-    └── shell-base.sh            # template Shell-Base (padrão dos nossos scripts)
+    └── shell-base.sh            # Shell-Base template (our script standard)
 ```
 
-## Padrão de scripts
+## Script standard
 
-Todos os nossos scripts seguem o [Shell-Base](https://github.com/slackjeff/Shell-Base)
-(cabeçalho, seções `VARIÁVEIS` / `FUNÇÕES` / `TESTES`, `printf`, `local`, `[[ ]]`).
-O template original está em `templates/shell-base.sh`.
+All our scripts follow [Shell-Base](https://github.com/slackjeff/Shell-Base)
+(header, `VARIABLES` / `FUNCTIONS` / `TESTS` sections, `printf`, `local`, `[[ ]]`).
+The original template is stored at `templates/shell-base.sh`.
 
 ## PS1
 
-A PS1 em `dotfiles/.bashrc` é um powerline em bash puro: ícone Debian ``, `WHOFOSS`, diretório, branch git e ponta `` na cor do fundo. Requer a JetBrainsMono Nerd Font (instalada pelo `who.sh`).
+The PS1 in `dotfiles/.bashrc` is a pure-bash powerline: Debian icon ``,
+`WHOFOSS`, current directory, git branch and a tip `` in the bar's background
+color. Requires the JetBrainsMono Nerd Font (installed by `who.sh`).
