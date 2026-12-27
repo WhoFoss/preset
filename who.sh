@@ -1,4 +1,25 @@
 #!/usr/bin/env bash
+# Template orgulhosamente criado por (Shell-Base)
+
+#-----------HEADER-------------------------------------------------------------|
+# AUTOR             : WhoFoss
+# HOMEPAGE          : https://github.com/WhoFoss/preset
+# DATA-DE-CRIAÇÃO   : 2026-10-16
+# PROGRAMA          : preset (who.sh)
+# VERSÃO            : 2.0
+# LICENÇA           : GPL3
+# PEQUENA-DESCRIÇÃO : Instalador do preset WhoFoss para Debian: dotfiles,
+#                     PS1 powerline, Nerd Font, aplicativos e debloat.
+#
+# CHANGELOG :
+#
+# 2026-12-27 - WhoFoss
+# - Organização do repositório em dotfiles/ e config/.
+# - PS1 powerline com ícone Debian e ponta no fundo; Nerd Font e cursor bloco
+#   no GNOME Terminal.
+# - Remoção da pasta tinyfetch.
+#
+#------------------------------------------------------------------------------|
 
 set -Eeuo pipefail
 export FLATPAK_FANCY_OUTPUT=0
@@ -86,11 +107,13 @@ declare -A flatpaks_detect=(
 
 #----------------------------------- FUNÇÕES ---------------------------------->
 
+# --- Saída e aborto ---
+
 # Mostra item sendo baixado.
 _fetch() { printf "Baixar:%s%s%s %s%s%s\n" "$negrito" "$1" "$fecha" "$suave" "$2" "$fecha"; }
 
 # Mostra item sendo instalado.
-_install() { printf "Instalando %s%s%s...\n" "$ciano" "$*" "$fecha"; }
+_install() { printf "\nInstalando %s%s%s...\n" "$ciano" "$*" "$fecha"; }
 
 # Mostra etapa de configuração.
 _config() { printf "Configurando %s%s%s...\n" "$ciano" "$*" "$fecha"; }
@@ -104,6 +127,8 @@ die() {
     exit 1
 }
 
+# --- Debloat ---
+
 # Remove os pacotes e configs listados em debloat_pkgs e debloat_cfgs.
 _debloat() {
     local padrao cfg
@@ -111,21 +136,29 @@ _debloat() {
 
     for padrao in "${debloat_pkgs[@]}"; do
         while IFS= read -r pkg; do
-            [[ -n "$pkg" ]] && instalados+=("$pkg")
+            if [[ -n "$pkg" ]]; then
+                instalados+=("$pkg")
+            fi
         done < <(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' "$padrao" 2>/dev/null | awk '$1 ~ /^ii/ {print $2}' || true)
     done
 
     if [[ "${#instalados[@]}" -gt 0 ]]; then
         printf "\nOs pacotes a seguir serão removidos:\n%s\n\n" "${instalados[*]}"
-        sudo apt purge -y "${instalados[@]}" && sudo apt autoremove --purge -y
+        sudo apt purge -y "${instalados[@]}"
+        sudo apt autoremove --purge -y
     fi
 
     for cfg in "${debloat_cfgs[@]}"; do
-        [[ -e "$cfg" ]] && rm -rf "$cfg" && _config "remoção de ${cfg}"
+        if [[ -e "$cfg" ]]; then
+            rm -rf "$cfg"
+            _config "remoção de ${cfg}"
+        fi
     done
 
     return 0
 }
+
+# --- Detecção ---
 
 # Procura os comandos no PATH e em ~/.local/bin.
 achou_cmd() {
@@ -186,6 +219,8 @@ detectar() {
     return 1
 }
 
+# --- Download ---
+
 # Baixa um arquivo e sobrescreve o destino.
 baixar() {
     local url="$1"
@@ -204,6 +239,8 @@ baixar() {
     chmod 644 "$destino"
     _fetch "$(basename "$destino")" "baixado"
 }
+
+# --- Instalação ---
 
 # Instala só os pacotes apt que ainda faltam (por comando ou pacote).
 install_pkgs() {
@@ -226,6 +263,8 @@ install_pkgs() {
     printf "\nOs novos pacotes a seguir serão instalados:\n%s\n\n" "${faltando[*]}"
     sudo apt update && sudo apt install -y "${faltando[@]}"
 }
+
+# --- Configurações ---
 
 # Baixa dotfiles para o HOME.
 get_dotfiles() {
@@ -250,6 +289,8 @@ get_gtk_css() {
     baixar "$gtk_css" "${HOME}/.config/gtk-3.0/gtk.css"
 }
 
+# --- Aplicativos ---
+
 # Instala o kitty com o instalador oficial, se ainda não existir.
 kitty_install() {
     local app="${HOME}/.local/kitty.app"
@@ -259,7 +300,6 @@ kitty_install() {
         return 0
     fi
 
-    printf "\n"
     _install "Kitty"
     curl -fsSL https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin launch=n
 
@@ -312,7 +352,6 @@ fastfetch_install() {
         return 0
     fi
 
-    printf "\n"
     _install "fastfetch"
 
     if apt-cache show fastfetch &>/dev/null; then
@@ -344,11 +383,12 @@ abdm_install() {
         return 0
     fi
 
-    printf "\n"
     _install "AB Download Manager"
     bash <(curl -fsSL "$abdm_script")
     _config "ab-download-manager"
 }
+
+# --- Fontes e tema ---
 
 # Instala a JetBrainsMono Nerd Font em ~/.local/share/fonts.
 fonte_instalar() {
@@ -360,7 +400,6 @@ fonte_instalar() {
         return 0
     fi
 
-    printf "\n"
     _install "JetBrainsMono Nerd Font"
     tmp=$(mktemp --suffix=.zip)
 
@@ -401,11 +440,11 @@ fonte_gnome_terminal() {
     command -v gsettings &>/dev/null || return 0
     command -v gnome-terminal &>/dev/null || return 0
 
-    local perfil
+    local perfil schema
     perfil=$(gsettings get org.gnome.Terminal.ProfilesList default 2>/dev/null | tr -d "'")
     [[ -n "$perfil" ]] || return 0
 
-    local schema="org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:${perfil}/"
+    schema="org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:${perfil}/"
     gsettings set "$schema" use-system-font false
     gsettings set "$schema" font "JetBrainsMono Nerd Font 12"
     gsettings set "$schema" cursor-shape "block"
@@ -440,6 +479,8 @@ icones_aplicar() {
     xfconf-query -c xsettings -p /Net/IconThemeName --create -t string -s "$tema"
     _config "ícones ${tema}"
 }
+
+# --- Verificações ---
 
 # Verifica se o script roda como usuário comum e se o sudo existe.
 nao_root() {

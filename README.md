@@ -19,17 +19,25 @@ preset/
 │   ├── .bashrc                  # PS1 powerline WhoFoss + aliases
 │   ├── .nanorc
 │   └── .Xresources
-└── config/                      # copiados para ~/.config/
-    ├── fastfetch/
-    │   ├── config.jsonc
-    │   └── logo.txt
-    ├── gtk-3.0/
-    │   └── gtk.css
-    └── kitty/
-        ├── kitty.conf
-        ├── current-theme.conf
-        └── Adwaita dark.conf
+├── config/                      # copiados para ~/.config/
+│   ├── fastfetch/
+│   │   ├── config.jsonc
+│   │   └── logo.txt
+│   ├── gtk-3.0/
+│   │   └── gtk.css
+│   └── kitty/
+│       ├── kitty.conf
+│       ├── current-theme.conf
+│       └── Adwaita dark.conf
+└── templates/
+    └── shell-base.sh            # template Shell-Base (padrão dos nossos scripts)
 ```
+
+## Padrão de scripts
+
+Todos os nossos scripts seguem o [Shell-Base](https://github.com/slackjeff/Shell-Base)
+(cabeçalho, seções `VARIÁVEIS` / `FUNÇÕES` / `TESTES`, `printf`, `local`, `[[ ]]`).
+O template original está em `templates/shell-base.sh`.
 
 ## PS1
 
