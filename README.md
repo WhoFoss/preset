@@ -1,8 +1,8 @@
-# preset
+### preset
 
-> My preset, located in my HOME (Debian + GNOME / Kitty).
+> My preset, located in my HOME.
 
-## Install
+### Install
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/WhoFoss/preset/refs/heads/main/who.sh | sudo bash
