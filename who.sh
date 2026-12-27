@@ -24,6 +24,11 @@ set -Eeuo pipefail
 export FLATPAK_FANCY_OUTPUT=0
 trap 'printf "Error at line %s: %s\n" "$LINENO" "$BASH_COMMAND" >&2' ERR
 
+# When run through sudo, user files go to the invoking user, not to /root.
+target_user="${SUDO_USER:-root}"
+HOME=$(getent passwd "$target_user" | cut -d: -f6)
+export HOME
+
 #--------------------------------- VARIABLES ----------------------------------->
 
 base="https://raw.githubusercontent.com/WhoFoss/preset/refs/heads/main"
@@ -141,10 +146,18 @@ _debloat() {
         done < <(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' "$pattern" 2>/dev/null | awk '$1 ~ /^ii/ {print $2}' || true)
     done
 
+    if [[ "${#installed[@]}" -eq 0 ]]; then
+        local present=0
+        for cfg in "${debloat_cfgs[@]}"; do
+            [[ -e "$cfg" ]] && present=1
+        done
+        ((present)) || return 10
+    fi
+
     if [[ "${#installed[@]}" -gt 0 ]]; then
         printf "\nThe following packages will be removed:\n%s\n\n" "${installed[*]}"
-        sudo apt purge -y "${installed[@]}"
-        sudo apt autoremove --purge -y
+        apt purge -y "${installed[@]}"
+        apt autoremove --purge -y
     fi
 
     for cfg in "${debloat_cfgs[@]}"; do
@@ -234,6 +247,11 @@ download() {
         die "Failed to download: ${url}"
     fi
 
+    if cmp -s "$tmp" "$dest"; then
+        rm -f "$tmp"
+        return 10
+    fi
+
     mv "$tmp" "$dest"
     chmod 644 "$dest"
     _fetch "$(basename "$dest")" "downloaded"
@@ -250,17 +268,17 @@ install_pkgs() {
         pkg="${item%%|*}"
         cmds="${item#*|}"
         # shellcheck disable=SC2086
-        if ! detect "$pkg" $cmds; then
+        if ! { has_cmd $cmds || has_apt "$pkg"; }; then
             missing+=("$pkg")
         fi
     done
 
     if [[ "${#missing[@]}" -eq 0 ]]; then
-        return 0
+        return 10
     fi
 
     printf "\nThe following new packages will be installed:\n%s\n\n" "${missing[*]}"
-    sudo apt update && sudo apt install -y "${missing[@]}"
+    apt update && apt install -y "${missing[@]}"
 }
 
 # --- Configs ---
@@ -296,7 +314,7 @@ kitty_install() {
     local desktop="${HOME}/.local/share/applications/kitty.desktop"
 
     if detect "kitty" kitty; then
-        return 0
+        return 10
     fi
 
     _install "Kitty"
@@ -327,18 +345,18 @@ flatpak_install() {
     done
 
     if [[ "${#missing[@]}" -eq 0 ]]; then
-        return 0
+        return 10
     fi
 
     printf "\nThe following new packages will be installed:\n"
     printf "  %s\n" "${missing[@]}"
     printf "\n"
 
-    sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
     for name in "${missing[@]}"; do
         _install "$name"
-        sudo flatpak install -y flathub "${flatpaks[$name]}"
+        flatpak install -y flathub "${flatpaks[$name]}"
     done
 }
 
@@ -348,13 +366,13 @@ fastfetch_install() {
     local tmp
 
     if detect "fastfetch" fastfetch; then
-        return 0
+        return 10
     fi
 
     _install "fastfetch"
 
     if apt-cache show fastfetch &>/dev/null; then
-        sudo apt install -y fastfetch
+        apt install -y fastfetch
         return 0
     fi
 
@@ -366,7 +384,7 @@ fastfetch_install() {
     fi
 
     chmod 644 "$tmp"
-    sudo apt install -y "$tmp"
+    apt install -y "$tmp"
     rm -f "$tmp"
 }
 
@@ -379,7 +397,7 @@ get_fastfetch_config() {
 # Install AB Download Manager with the official script if missing.
 abdm_install() {
     if detect "abdownload" ABDownloadManager abdownloadmanager; then
-        return 0
+        return 10
     fi
 
     _install "AB Download Manager"
@@ -395,8 +413,8 @@ font_install() {
     local url="https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip"
     local tmp
 
-    if [[ -d "$dir" ]]; then
-        return 0
+    if compgen -G "$dir/*.ttf" >/dev/null; then
+        return 10
     fi
 
     _install "JetBrainsMono Nerd Font"
@@ -425,7 +443,7 @@ font_xfce_terminal() {
     if [[ ! -f "$rc" ]]; then
         printf "[Configuration]\nFontUseSystem=FALSE\nFontName=%s\n" "$font" > "$rc"
     elif grep -q "^FontName=${font}$" "$rc"; then
-        return 0
+        return 10
     else
         sed -i '/^FontName=/d;/^FontUseSystem=/d' "$rc"
         sed -i "/^\[Configuration\]/a FontUseSystem=FALSE\nFontName=${font}" "$rc"
@@ -444,6 +462,12 @@ font_gnome_terminal() {
     [[ -n "$profile" ]] || return 0
 
     schema="org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:${profile}/"
+    if [[ "$(gsettings get "$schema" font)" == "'JetBrainsMono Nerd Font 12'" &&
+          "$(gsettings get "$schema" use-system-font)" == false &&
+          "$(gsettings get "$schema" cursor-shape)" == "'block'" ]]; then
+        return 10
+    fi
+
     gsettings set "$schema" use-system-font false
     gsettings set "$schema" font "JetBrainsMono Nerd Font 12"
     gsettings set "$schema" cursor-shape "block"
@@ -472,7 +496,7 @@ icons_apply() {
     current=$(xfconf-query -c xsettings -p /Net/IconThemeName 2>/dev/null || true)
 
     if [[ "$current" == "$theme" ]]; then
-        return 0
+        return 10
     fi
 
     xfconf-query -c xsettings -p /Net/IconThemeName --create -t string -s "$theme"
@@ -481,15 +505,25 @@ icons_apply() {
 
 # --- Checks ---
 
-# Ensure the script runs as a regular user and sudo is available.
-check_not_root() {
-    if [[ "$UID" -eq 0 ]]; then
-        die "Do not run as root; run as a regular user (sudo is requested when needed)."
+# Ensure the script runs as root.
+check_root() {
+    if [[ "$UID" -ne 0 ]]; then
+        die "Run as root: sudo bash who.sh"
     fi
+}
 
-    if ! command -v sudo &>/dev/null; then
-        die "sudo not found."
+# Run a function as the target user, so files and settings belong to them.
+as_user() {
+    if [[ "$target_user" == root ]]; then
+        "$@"
+        return
     fi
+    runuser -u "$target_user" -- env HOME="$HOME" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u "$target_user")/bus" \
+        bash -c "set -Eeuo pipefail
+$(declare -p base abdm_script bold_on dim green cyan red reset desktop_dirs gtk_css)
+$(declare -f)
+\"\$@\"" _ "$@"
 }
 
 #-------------------------------- END-FUNCTIONS --------------------------------<
@@ -497,7 +531,7 @@ check_not_root() {
 
 #----------------------------------- TESTS ------------------------------------->
 
-check_not_root
+check_root
 
 #--------------------------------- END-TESTS -----------------------------------<
 
@@ -520,13 +554,14 @@ ui_line() {
 step() {
     local label="$1" rc
     shift
-    sudo -v
     set +e
     (set -e; "$@") >>"$log" 2>&1 </dev/null
     rc=$?
     set -e
     if ((rc == 0)); then
         ui_line "$label" "$G" "ok"
+    elif ((rc == 10)); then
+        ui_line "$label" "$D" "skip"
     else
         ui_line "$label" "$R" "ERRO"
         errors=$((errors + 1))
@@ -535,7 +570,6 @@ step() {
 
 main() {
     local label
-    sudo -v
     trap 'printf "\e[?25h"' EXIT
     if [[ -t 1 ]]; then
         printf '\e[?25l'
@@ -546,23 +580,23 @@ main() {
 
     step "apt packages" install_pkgs
     step "fastfetch" fastfetch_install
-    step "config.jsonc" download "$fastfetch_cfg" "${HOME}/.config/fastfetch/config.jsonc"
-    step "logo.txt" download "$fastfetch_logo" "${HOME}/.config/fastfetch/logo.txt"
-    step "Nerd Font" font_install
-    step "xfce4-terminal" font_xfce_terminal
-    step "gnome-terminal" font_gnome_terminal
+    step "config.jsonc" as_user download "$fastfetch_cfg" "${HOME}/.config/fastfetch/config.jsonc"
+    step "logo.txt" as_user download "$fastfetch_logo" "${HOME}/.config/fastfetch/logo.txt"
+    step "Nerd Font" as_user font_install
+    step "xfce4-terminal" as_user font_xfce_terminal
+    step "gnome-terminal" as_user font_gnome_terminal
     for label in "${!dotfiles[@]}"; do
-        step ".${label}" download "${dotfiles[$label]}" "${HOME}/.${label}"
+        step ".${label}" as_user download "${dotfiles[$label]}" "${HOME}/.${label}"
     done
     step "debloat" _debloat
     for label in "${!kitty_configs[@]}"; do
-        step "$label" download "${kitty_configs[$label]}" "${HOME}/.config/kitty/${label}"
+        step "$label" as_user download "${kitty_configs[$label]}" "${HOME}/.config/kitty/${label}"
     done
-    step "gtk.css" get_gtk_css
-    step "icons" icons_apply
-    step "kitty" kitty_install
+    # step "gtk.css" as_user get_gtk_css
+    step "icons" as_user icons_apply
+    step "kitty" as_user kitty_install
     step "flatpaks" flatpak_install
-    step "AB Download Manager" abdm_install
+    step "AB Download Manager" as_user abdm_install
 
     if ((errors == 0)); then
         printf '\n%s+%s Done.\n' "$G" "$N"
