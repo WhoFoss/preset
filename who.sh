@@ -8,7 +8,7 @@
 # PROGRAM           : preset (who.sh)
 # VERSION           : 2.0
 # LICENSE           : GPL3
-# DESCRIPTION       : WhoFoss preset installer for Debian: dotfiles,
+# DESCRIPTION       : WhoFoss preset installer for Debian GNOME: dotfiles,
 #                     powerline PS1, Nerd Font, apps and debloat.
 #
 # CHANGELOG :
@@ -33,7 +33,6 @@ export HOME
 
 base="https://raw.githubusercontent.com/WhoFoss/preset/refs/heads/main"
 abdm_script="https://raw.githubusercontent.com/amir1376/ab-download-manager/master/scripts/install.sh"
-gtk_css="${base}/config/gtk-3.0/gtk.css"
 fastfetch_cfg="${base}/config/fastfetch/config.jsonc"
 fastfetch_logo="${base}/config/fastfetch/logo.txt"
 
@@ -300,11 +299,6 @@ get_kitty_configs() {
     done
 }
 
-# Download gtk.css for the XFCE panel.
-get_gtk_css() {
-    download "$gtk_css" "${HOME}/.config/gtk-3.0/gtk.css"
-}
-
 # --- Applications ---
 
 # Install Kitty with the official installer if missing.
@@ -351,11 +345,11 @@ flatpak_install() {
     printf "  %s\n" "${missing[@]}"
     printf "\n"
 
-    flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
     for name in "${missing[@]}"; do
         _install "$name"
-        flatpak install --system -y flathub "${flatpaks[$name]}"
+        flatpak install --user -y flathub "${flatpaks[$name]}"
     done
 }
 
@@ -431,26 +425,6 @@ font_install() {
     _config "JetBrainsMono Nerd Font"
 }
 
-# Set Nerd Font as the xfce4-terminal font.
-font_xfce_terminal() {
-    local font="JetBrainsMono Nerd Font Mono 10"
-    local rc="${HOME}/.config/xfce4/terminal/terminalrc"
-
-    command -v xfce4-terminal &>/dev/null || return 0
-    mkdir -p "$(dirname "$rc")"
-
-    if [[ ! -f "$rc" ]]; then
-        printf "[Configuration]\nFontUseSystem=FALSE\nFontName=%s\n" "$font" > "$rc"
-    elif grep -q "^FontName=${font}$" "$rc"; then
-        return 10
-    else
-        sed -i '/^FontName=/d;/^FontUseSystem=/d' "$rc"
-        sed -i "/^\[Configuration\]/a FontUseSystem=FALSE\nFontName=${font}" "$rc"
-    fi
-
-    _config "xfce4-terminal font"
-}
-
 # Set Nerd Font and block cursor in GNOME Terminal.
 font_gnome_terminal() {
     command -v gsettings &>/dev/null || return 0
@@ -507,7 +481,7 @@ as_user() {
     runuser -u "$target_user" -- env HOME="$HOME" \
         DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u "$target_user")/bus" \
         bash -c "set -Eeuo pipefail
-$(declare -p base abdm_script bold_on dim green cyan red reset desktop_dirs gtk_css)
+$(declare -p base abdm_script bold_on dim green cyan red reset desktop_dirs flatpaks flatpaks_detect)
 $(declare -f)
 \"\$@\"" _ "$@"
 }
@@ -569,7 +543,6 @@ main() {
     step "config.jsonc" as_user download "$fastfetch_cfg" "${HOME}/.config/fastfetch/config.jsonc"
     step "logo.txt" as_user download "$fastfetch_logo" "${HOME}/.config/fastfetch/logo.txt"
     step "Nerd Font" as_user font_install
-    # step "xfce4-terminal" as_user font_xfce_terminal
     step "gnome-terminal" as_user font_gnome_terminal
     for label in "${!dotfiles[@]}"; do
         step ".${label}" as_user download "${dotfiles[$label]}" "${HOME}/.${label}"
@@ -578,10 +551,9 @@ main() {
     for label in "${!kitty_configs[@]}"; do
         step "$label" as_user download "${kitty_configs[$label]}" "${HOME}/.config/kitty/${label}"
     done
-    # step "gtk.css" as_user get_gtk_css
     step "icons" as_user icons_apply
     step "kitty" as_user kitty_install
-    step "flatpaks" flatpak_install
+    step "flatpaks" as_user flatpak_install
     step "AB Download Manager" as_user abdm_install
 
     if ((errors == 0)); then
