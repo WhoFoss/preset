@@ -583,7 +583,7 @@ main() {
     step "config.jsonc" as_user download "$fastfetch_cfg" "${HOME}/.config/fastfetch/config.jsonc"
     step "logo.txt" as_user download "$fastfetch_logo" "${HOME}/.config/fastfetch/logo.txt"
     step "Nerd Font" as_user font_install
-    step "xfce4-terminal" as_user font_xfce_terminal
+    # step "xfce4-terminal" as_user font_xfce_terminal
     step "gnome-terminal" as_user font_gnome_terminal
     for label in "${!dotfiles[@]}"; do
         step ".${label}" as_user download "${dotfiles[$label]}" "${HOME}/.${label}"
