@@ -33,15 +33,15 @@ fastfetch_cfg="${base}/config/fastfetch/config.jsonc"
 fastfetch_logo="${base}/config/fastfetch/logo.txt"
 
 # Colors and styles (tput).
-negrito=$(tput bold 2>/dev/null || true)
-suave=$(tput dim 2>/dev/null || true)
-verde="${negrito}$(tput setaf 2 2>/dev/null || true)"
-ciano="${negrito}$(tput setaf 6 2>/dev/null || true)"
-vermelho="${negrito}$(tput setaf 1 2>/dev/null || true)"
-fecha=$(tput sgr0 2>/dev/null || true)
+bold_on=$(tput bold 2>/dev/null || true)
+dim=$(tput dim 2>/dev/null || true)
+green="${bold_on}$(tput setaf 2 2>/dev/null || true)"
+cyan="${bold_on}$(tput setaf 6 2>/dev/null || true)"
+red="${bold_on}$(tput setaf 1 2>/dev/null || true)"
+reset=$(tput sgr0 2>/dev/null || true)
 
 # Directories holding .desktop shortcuts (native, flatpak and snap).
-dirs_desktop=(
+desktop_dirs=(
     /usr/share/applications
     "${HOME}/.local/share/applications"
     /var/lib/flatpak/exports/share/applications
@@ -109,20 +109,20 @@ declare -A flatpaks_detect=(
 # --- Output and abort ---
 
 # Show item being downloaded.
-_fetch() { printf "Fetch:%s%s%s %s%s%s\n" "$negrito" "$1" "$fecha" "$suave" "$2" "$fecha"; }
+_fetch() { printf "Fetch:%s%s%s %s%s%s\n" "$bold_on" "$1" "$reset" "$dim" "$2" "$reset"; }
 
 # Show item being installed.
-_install() { printf "\nInstalling %s%s%s...\n" "$ciano" "$*" "$fecha"; }
+_install() { printf "\nInstalling %s%s%s...\n" "$cyan" "$*" "$reset"; }
 
 # Show configuration step.
-_config() { printf "Configuring %s%s%s...\n" "$ciano" "$*" "$fecha"; }
+_config() { printf "Configuring %s%s%s...\n" "$cyan" "$*" "$reset"; }
 
 # Show script completion.
-_done() { printf "\n%sDone.%s\n" "$verde" "$fecha"; }
+_done() { printf "\n%sDone.%s\n" "$green" "$reset"; }
 
 # Abort with a message.
 die() {
-    printf "\n%s%s%s\n" "$vermelho" "$*" "$fecha" >&2
+    printf "\n%s%s%s\n" "$red" "$*" "$reset" >&2
     exit 1
 }
 
@@ -130,20 +130,20 @@ die() {
 
 # Remove packages and configs listed in debloat_pkgs and debloat_cfgs.
 _debloat() {
-    local padrao cfg
-    local instalados=()
+    local pattern cfg
+    local installed=()
 
-    for padrao in "${debloat_pkgs[@]}"; do
+    for pattern in "${debloat_pkgs[@]}"; do
         while IFS= read -r pkg; do
             if [[ -n "$pkg" ]]; then
-                instalados+=("$pkg")
+                installed+=("$pkg")
             fi
-        done < <(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' "$padrao" 2>/dev/null | awk '$1 ~ /^ii/ {print $2}' || true)
+        done < <(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' "$pattern" 2>/dev/null | awk '$1 ~ /^ii/ {print $2}' || true)
     done
 
-    if [[ "${#instalados[@]}" -gt 0 ]]; then
-        printf "\nThe following packages will be removed:\n%s\n\n" "${instalados[*]}"
-        sudo apt purge -y "${instalados[@]}"
+    if [[ "${#installed[@]}" -gt 0 ]]; then
+        printf "\nThe following packages will be removed:\n%s\n\n" "${installed[*]}"
+        sudo apt purge -y "${installed[@]}"
         sudo apt autoremove --purge -y
     fi
 
@@ -160,7 +160,7 @@ _debloat() {
 # --- Detection ---
 
 # Look for commands in PATH and ~/.local/bin.
-achou_cmd() {
+has_cmd() {
     local c
 
     for c in "$@"; do
@@ -172,61 +172,61 @@ achou_cmd() {
 }
 
 # Look for a .desktop shortcut whose name contains the text.
-achou_desktop() {
-    local achado
+has_desktop() {
+    local found
 
-    achado=$(find "${dirs_desktop[@]}" -maxdepth 1 -iname "*${1}*.desktop" -print -quit 2>/dev/null || true)
-    [[ -n "$achado" ]]
+    found=$(find "${desktop_dirs[@]}" -maxdepth 1 -iname "*${1}*.desktop" -print -quit 2>/dev/null || true)
+    [[ -n "$found" ]]
 }
 
 # Look for a flatpak whose ID contains the text.
-achou_flatpak() {
-    local lista
+has_flatpak() {
+    local list
 
     command -v flatpak &>/dev/null || return 1
-    lista=$(flatpak list --app --columns=application 2>/dev/null || true)
-    [[ "${lista,,}" == *"${1,,}"* ]]
+    list=$(flatpak list --app --columns=application 2>/dev/null || true)
+    [[ "${list,,}" == *"${1,,}"* ]]
 }
 
 # Look for an installed apt package with this exact name.
-achou_apt() {
-    local estado
+has_apt() {
+    local state
 
-    estado=$(dpkg-query -W -f='${db:Status-Abbrev}' "$1" 2>/dev/null || true)
-    [[ "$estado" == ii* ]]
+    state=$(dpkg-query -W -f='${db:Status-Abbrev}' "$1" 2>/dev/null || true)
+    [[ "$state" == ii* ]]
 }
 
 # Look for a snap whose name contains the text.
-achou_snap() {
-    local lista
+has_snap() {
+    local list
 
     command -v snap &>/dev/null || return 1
-    lista=$(snap list 2>/dev/null || true)
-    [[ "${lista,,}" == *"${1,,}"* ]]
+    list=$(snap list 2>/dev/null || true)
+    [[ "${list,,}" == *"${1,,}"* ]]
 }
 
 # Quietly detect whether a program already exists (pattern + possible commands).
-detectar() {
-    local padrao="$1"
+detect() {
+    local pattern="$1"
     shift
 
-    achou_cmd "$@" && return 0
-    achou_desktop "$padrao" && return 0
-    achou_flatpak "$padrao" && return 0
-    achou_apt "$padrao" && return 0
-    achou_snap "$padrao" && return 0
+    has_cmd "$@" && return 0
+    has_desktop "$pattern" && return 0
+    has_flatpak "$pattern" && return 0
+    has_apt "$pattern" && return 0
+    has_snap "$pattern" && return 0
     return 1
 }
 
 # --- Download ---
 
 # Download a file and overwrite the destination.
-baixar() {
+download() {
     local url="$1"
-    local destino="$2"
+    local dest="$2"
     local tmp
 
-    mkdir -p "$(dirname "$destino")"
+    mkdir -p "$(dirname "$dest")"
 
     tmp=$(mktemp)
     if ! curl -fsSL "$url" -o "$tmp"; then
@@ -234,33 +234,33 @@ baixar() {
         die "Failed to download: ${url}"
     fi
 
-    mv "$tmp" "$destino"
-    chmod 644 "$destino"
-    _fetch "$(basename "$destino")" "downloaded"
+    mv "$tmp" "$dest"
+    chmod 644 "$dest"
+    _fetch "$(basename "$dest")" "downloaded"
 }
 
 # --- Installation ---
 
 # Install only missing apt packages (by command or package name).
 install_pkgs() {
-    local faltando=()
+    local missing=()
     local item pkg cmds
 
     for item in "${apt_pkgs[@]}"; do
         pkg="${item%%|*}"
         cmds="${item#*|}"
         # shellcheck disable=SC2086
-        if ! detectar "$pkg" $cmds; then
-            faltando+=("$pkg")
+        if ! detect "$pkg" $cmds; then
+            missing+=("$pkg")
         fi
     done
 
-    if [[ "${#faltando[@]}" -eq 0 ]]; then
+    if [[ "${#missing[@]}" -eq 0 ]]; then
         return 0
     fi
 
-    printf "\nThe following new packages will be installed:\n%s\n\n" "${faltando[*]}"
-    sudo apt update && sudo apt install -y "${faltando[@]}"
+    printf "\nThe following new packages will be installed:\n%s\n\n" "${missing[*]}"
+    sudo apt update && sudo apt install -y "${missing[@]}"
 }
 
 # --- Configs ---
@@ -270,7 +270,7 @@ get_dotfiles() {
     local name
 
     for name in "${!dotfiles[@]}"; do
-        baixar "${dotfiles[$name]}" "${HOME}/.${name}"
+        download "${dotfiles[$name]}" "${HOME}/.${name}"
     done
 }
 
@@ -279,13 +279,13 @@ get_kitty_configs() {
     local name
 
     for name in "${!kitty_configs[@]}"; do
-        baixar "${kitty_configs[$name]}" "${HOME}/.config/kitty/${name}"
+        download "${kitty_configs[$name]}" "${HOME}/.config/kitty/${name}"
     done
 }
 
 # Download gtk.css for the XFCE panel.
 get_gtk_css() {
-    baixar "$gtk_css" "${HOME}/.config/gtk-3.0/gtk.css"
+    download "$gtk_css" "${HOME}/.config/gtk-3.0/gtk.css"
 }
 
 # --- Applications ---
@@ -295,7 +295,7 @@ kitty_install() {
     local app="${HOME}/.local/kitty.app"
     local desktop="${HOME}/.local/share/applications/kitty.desktop"
 
-    if detectar "kitty" kitty; then
+    if detect "kitty" kitty; then
         return 0
     fi
 
@@ -313,30 +313,30 @@ kitty_install() {
 
 # Install only missing flatpaks.
 flatpak_install() {
-    local faltando=()
-    local name item padrao cmds
+    local missing=()
+    local name item pattern cmds
 
     for name in "${!flatpaks[@]}"; do
         item="${flatpaks_detect[$name]}"
-        padrao="${item%%|*}"
+        pattern="${item%%|*}"
         cmds="${item#*|}"
         # shellcheck disable=SC2086
-        if ! detectar "$padrao" $cmds; then
-            faltando+=("$name")
+        if ! detect "$pattern" $cmds; then
+            missing+=("$name")
         fi
     done
 
-    if [[ "${#faltando[@]}" -eq 0 ]]; then
+    if [[ "${#missing[@]}" -eq 0 ]]; then
         return 0
     fi
 
     printf "\nThe following new packages will be installed:\n"
-    printf "  %s\n" "${faltando[@]}"
+    printf "  %s\n" "${missing[@]}"
     printf "\n"
 
     sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-    for name in "${faltando[@]}"; do
+    for name in "${missing[@]}"; do
         _install "$name"
         sudo flatpak install -y flathub "${flatpaks[$name]}"
     done
@@ -347,7 +347,7 @@ fastfetch_install() {
     local url="https://github.com/fastfetch-cli/fastfetch/releases/latest/download/fastfetch-linux-amd64.deb"
     local tmp
 
-    if detectar "fastfetch" fastfetch; then
+    if detect "fastfetch" fastfetch; then
         return 0
     fi
 
@@ -370,15 +370,15 @@ fastfetch_install() {
     rm -f "$tmp"
 }
 
-# Baixa o config.jsonc e o logo do fastfetch.
+# Download fastfetch's config.jsonc and logo.
 get_fastfetch_config() {
-    baixar "$fastfetch_cfg" "${HOME}/.config/fastfetch/config.jsonc"
-    baixar "$fastfetch_logo" "${HOME}/.config/fastfetch/logo.txt"
+    download "$fastfetch_cfg" "${HOME}/.config/fastfetch/config.jsonc"
+    download "$fastfetch_logo" "${HOME}/.config/fastfetch/logo.txt"
 }
 
 # Install AB Download Manager with the official script if missing.
 abdm_install() {
-    if detectar "abdownload" ABDownloadManager abdownloadmanager; then
+    if detect "abdownload" ABDownloadManager abdownloadmanager; then
         return 0
     fi
 
@@ -390,7 +390,7 @@ abdm_install() {
 # --- Fonts and theme ---
 
 # Install JetBrainsMono Nerd Font into ~/.local/share/fonts.
-fonte_instalar() {
+font_install() {
     local dir="${HOME}/.local/share/fonts/JetBrainsMonoNerd"
     local url="https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip"
     local tmp
@@ -415,35 +415,35 @@ fonte_instalar() {
 }
 
 # Set Nerd Font as the xfce4-terminal font.
-fonte_terminal() {
-    local fonte="JetBrainsMono Nerd Font Mono 10"
+font_xfce_terminal() {
+    local font="JetBrainsMono Nerd Font Mono 10"
     local rc="${HOME}/.config/xfce4/terminal/terminalrc"
 
     command -v xfce4-terminal &>/dev/null || return 0
     mkdir -p "$(dirname "$rc")"
 
     if [[ ! -f "$rc" ]]; then
-        printf "[Configuration]\nFontUseSystem=FALSE\nFontName=%s\n" "$fonte" > "$rc"
-    elif grep -q "^FontName=${fonte}$" "$rc"; then
+        printf "[Configuration]\nFontUseSystem=FALSE\nFontName=%s\n" "$font" > "$rc"
+    elif grep -q "^FontName=${font}$" "$rc"; then
         return 0
     else
         sed -i '/^FontName=/d;/^FontUseSystem=/d' "$rc"
-        sed -i "/^\[Configuration\]/a FontUseSystem=FALSE\nFontName=${fonte}" "$rc"
+        sed -i "/^\[Configuration\]/a FontUseSystem=FALSE\nFontName=${font}" "$rc"
     fi
 
     _config "xfce4-terminal font"
 }
 
 # Set Nerd Font and block cursor in GNOME Terminal.
-fonte_gnome_terminal() {
+font_gnome_terminal() {
     command -v gsettings &>/dev/null || return 0
     command -v gnome-terminal &>/dev/null || return 0
 
-    local perfil schema
-    perfil=$(gsettings get org.gnome.Terminal.ProfilesList default 2>/dev/null | tr -d "'")
-    [[ -n "$perfil" ]] || return 0
+    local profile schema
+    profile=$(gsettings get org.gnome.Terminal.ProfilesList default 2>/dev/null | tr -d "'")
+    [[ -n "$profile" ]] || return 0
 
-    schema="org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:${perfil}/"
+    schema="org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:${profile}/"
     gsettings set "$schema" use-system-font false
     gsettings set "$schema" font "JetBrainsMono Nerd Font 12"
     gsettings set "$schema" cursor-shape "block"
@@ -451,38 +451,38 @@ fonte_gnome_terminal() {
 }
 
 # Apply the Papirus-Dark icon theme in XFCE.
-icones_aplicar() {
-    local tema="Papirus-Dark"
-    local bus atual
+icons_apply() {
+    local theme="Papirus-Dark"
+    local bus current
 
     command -v xfconf-query &>/dev/null || return 0
-    if [[ ! -d "/usr/share/icons/${tema}" && ! -d "${HOME}/.icons/${tema}" && ! -d "${HOME}/.local/share/icons/${tema}" ]]; then
+    if [[ ! -d "/usr/share/icons/${theme}" && ! -d "${HOME}/.icons/${theme}" && ! -d "${HOME}/.local/share/icons/${theme}" ]]; then
         return 0
     fi
 
     if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
         bus="/run/user/${UID}/bus"
         if [[ ! -S "$bus" ]]; then
-            printf "Icons %s: no graphical session found; apply later.\n" "$tema"
+            printf "Icons %s: no graphical session found; apply later.\n" "$theme"
             return 0
         fi
         export DBUS_SESSION_BUS_ADDRESS="unix:path=${bus}"
     fi
 
-    atual=$(xfconf-query -c xsettings -p /Net/IconThemeName 2>/dev/null || true)
+    current=$(xfconf-query -c xsettings -p /Net/IconThemeName 2>/dev/null || true)
 
-    if [[ "$atual" == "$tema" ]]; then
+    if [[ "$current" == "$theme" ]]; then
         return 0
     fi
 
-    xfconf-query -c xsettings -p /Net/IconThemeName --create -t string -s "$tema"
-    _config "icons ${tema}"
+    xfconf-query -c xsettings -p /Net/IconThemeName --create -t string -s "$theme"
+    _config "icons ${theme}"
 }
 
 # --- Checks ---
 
 # Ensure the script runs as a regular user and sudo is available.
-nao_root() {
+check_not_root() {
     if [[ "$UID" -eq 0 ]]; then
         die "Do not run as root; run as a regular user (sudo is requested when needed)."
     fi
@@ -497,29 +497,79 @@ nao_root() {
 
 #----------------------------------- TESTS ------------------------------------->
 
-nao_root
+check_not_root
 
 #--------------------------------- END-TESTS -----------------------------------<
 
 # Program starts here :)
 
-# Clear the screen only when stdout is a terminal.
-if [[ -t 1 ]]; then
-    tput clear
-fi
-printf "%s=========================================%s\n" "$suave" "$fecha"
-install_pkgs
-fastfetch_install
-get_fastfetch_config
-fonte_instalar
-fonte_terminal
-fonte_gnome_terminal
-get_dotfiles
-_debloat
-get_kitty_configs
-get_gtk_css
-icones_aplicar
-kitty_install
-flatpak_install
-abdm_install
-_done
+# --- UI (same look as termux-preset) ---
+
+G=$'\e[1;32m'; B=$'\e[1m'; D=$'\e[2m'; R=$'\e[1;31m'; N=$'\e[0m'
+PAD=28
+errors=0
+log=$(mktemp /tmp/preset.XXXXXX)
+
+ui_line() {
+    local label="$1" color="$2" status="$3" dots
+    printf -v dots '%*s' "$((PAD - ${#label}))" ''
+    printf '%s%s%s %s%s%s %s%s%s\n' "$B" "$label" "$N" "$D" "${dots// /.}" "$N" "$color" "$status" "$N"
+}
+
+# step "name" command [args]: run quietly (output goes to the log), print ok/ERRO.
+step() {
+    local label="$1" rc
+    shift
+    sudo -v
+    set +e
+    (set -e; "$@") >>"$log" 2>&1 </dev/null
+    rc=$?
+    set -e
+    if ((rc == 0)); then
+        ui_line "$label" "$G" "ok"
+    else
+        ui_line "$label" "$R" "ERRO"
+        errors=$((errors + 1))
+    fi
+}
+
+main() {
+    local label
+    sudo -v
+    trap 'printf "\e[?25h"' EXIT
+    if [[ -t 1 ]]; then
+        printf '\e[?25l'
+        clear
+    fi
+    printf '%spreset%s %s— bootstrap%s\n\n' "$B" "$N" "$D" "$N"
+    trap - ERR
+
+    step "apt packages" install_pkgs
+    step "fastfetch" fastfetch_install
+    step "config.jsonc" download "$fastfetch_cfg" "${HOME}/.config/fastfetch/config.jsonc"
+    step "logo.txt" download "$fastfetch_logo" "${HOME}/.config/fastfetch/logo.txt"
+    step "Nerd Font" font_install
+    step "xfce4-terminal" font_xfce_terminal
+    step "gnome-terminal" font_gnome_terminal
+    for label in "${!dotfiles[@]}"; do
+        step ".${label}" download "${dotfiles[$label]}" "${HOME}/.${label}"
+    done
+    step "debloat" _debloat
+    for label in "${!kitty_configs[@]}"; do
+        step "$label" download "${kitty_configs[$label]}" "${HOME}/.config/kitty/${label}"
+    done
+    step "gtk.css" get_gtk_css
+    step "icons" icons_apply
+    step "kitty" kitty_install
+    step "flatpaks" flatpak_install
+    step "AB Download Manager" abdm_install
+
+    if ((errors == 0)); then
+        printf '\n%s+%s Done.\n' "$G" "$N"
+        rm -f "$log"
+    else
+        printf '\n%s-%s Done with %d error(s). Log: %s\n' "$R" "$N" "$errors" "$log"
+    fi
+}
+
+main "$@"
