@@ -30,7 +30,7 @@ fi
 # Prompt (PS1) - Powerline WhoFoss
 # ==============================
 ps1_powerline() {
-  NOME="WHOFOSS"; GIT_SUJO=0; PROMPT_DIRTRIM=3
+  NOME="whofoss"; GIT_SUJO=0; PROMPT_DIRTRIM=3
   ICONE=$'\uf306'; SEP=$'\ue0b1'; GIT_ICONE=$'\ue0a0'; PONTA=$'\ue0b0'
 
   _c() { printf '\001%s\002' "$(tput "$@")"; }
