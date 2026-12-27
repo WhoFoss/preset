@@ -61,10 +61,10 @@ ps1_powerline() {
 
     printf '\033]0;%s@%s:%s\007' "$USER" "${HOSTNAME%%.*}" "${PWD/#$HOME/~}"
 
-    esq="${C_FUNDO}${cor}${ICONE} ${C_CINZA}${SEP} ${C_BLD}${C_BRANCO}${NOME} ${C_CINZA}${SEP} ${C_AMARELO}\w "
+    esq="${C_FUNDO}${cor}${ICONE} ${cor}${SEP} ${C_BLD}${cor}${NOME} ${cor}${SEP} ${C_AMARELO}\w "
 
     _ps1_git
-    [[ -n $_PS1_RAMO ]] && esq+="${C_CINZA}${SEP} ${C_MAGENTA}${GIT_ICONE} ${_PS1_RAMO} "
+    [[ -n $_PS1_RAMO ]] && esq+="${cor}${SEP} ${C_MAGENTA}${GIT_ICONE} ${_PS1_RAMO} "
     esq+="${C_RST}${C_PONTA}${PONTA}${C_RST}"
 
     PS1="${esq} "

@@ -1,6 +1,6 @@
 # preset
 
-> My preset, located in my HOME (Debian + GNOME / XFCE / Kitty).
+> My preset, located in my HOME (Debian + GNOME / Kitty).
 
 ## Install
 
