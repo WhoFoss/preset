@@ -34,6 +34,10 @@ ps1_powerline() {
   NOME="whofoss"; GIT_SUJO=0; PROMPT_DIRTRIM=3
   ICONE=$'\uf306'; SEP=$'\ue0b1'; GIT_ICONE=$'\ue0a0'; PONTA=$'\ue0b0'; INICIO=$'\ue0b6'
 
+  # Suporte a SSH: mostra usuário@servidor
+  [[ -n $SSH_CONNECTION || -n $SSH_TTY ]] && NOME="${USER}@${HOSTNAME%%.*}"
+  tput sgr0 >/dev/null 2>&1 || export TERM=xterm-256color
+
   # Protege os códigos do tput para o readline
   _c() { printf '\001%s\002' "$(tput "$@")"; }
   C_RST=$(_c sgr0);        C_FUNDO=$(_c setab 235)
