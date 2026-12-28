@@ -27,7 +27,7 @@ if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
 fi
 
 # ==============================
-# Prompt (PS1) - Powerline Black WhoFoss
+# Prompt (PS1) - Powerline WhoFoss
 # ==============================
 # Define cores, ícones e ativa o prompt
 ps1_powerline() {
@@ -36,10 +36,10 @@ ps1_powerline() {
 
   # Protege os códigos do tput para o readline
   _c() { printf '\001%s\002' "$(tput "$@")"; }
-  C_RST=$(_c sgr0);        C_BLD=$(_c bold);        C_FUNDO=$(_c setab 234)
+  C_RST=$(_c sgr0);        C_FUNDO=$(_c setab 235)
   C_CINZA=$(_c setaf 240); C_BRANCO=$(_c setaf 255)
-  C_CLARO=$(_c setaf 250); C_MEDIO=$(_c setaf 245)
-  C_VERMELHO=$(_c setaf 1); C_PONTA=$(_c setaf 234)
+  C_MEDIO=$(_c setaf 245); C_VERMELHO=$(_c setaf 1)
+  C_PONTA=$(_c setaf 235)
 
   # Obtém a branch atual do Git
   _ps1_git() {
@@ -56,18 +56,18 @@ ps1_powerline() {
   # Monta o prompt a cada comando
   _ps1_montar() {
     local rc=$?
-    local cor=$C_BRANCO sep=$C_CINZA nome=$C_BRANCO esq
-    ((rc)) && cor=$C_VERMELHO sep=$C_VERMELHO nome=$C_VERMELHO
+    local cor=$C_BRANCO sep=$C_CINZA nome=$C_BRANCO caminho=$C_BRANCO esq
+    ((rc)) && cor=$C_VERMELHO sep=$C_VERMELHO nome=$C_VERMELHO caminho=$C_VERMELHO
 
     printf '\033]0;%s@%s:%s\007' "$USER" "${HOSTNAME%%.*}" "${PWD/#$HOME/\~}"
 
-    esq="${C_PONTA}${INICIO}${C_FUNDO}${cor}${ICONE} ${sep}${SEP} ${C_BLD}${nome}${NOME}${C_RST}${C_FUNDO} ${sep}${SEP} ${C_CLARO}\w "
+    esq="${C_PONTA}${INICIO}${C_FUNDO}${cor}${ICONE} ${sep}${SEP} ${nome}${NOME} ${sep}${SEP} ${caminho}\w "
 
     _ps1_git
     [[ -n $_PS1_RAMO ]] && esq+="${sep}${SEP} ${C_MEDIO}${GIT_ICONE} ${_PS1_RAMO} "
     esq+="${C_RST}${C_PONTA}${PONTA}${C_RST}"
 
-    PS1="${esq} "
+    PS1="\n${esq} "
   }
 
   PROMPT_COMMAND=_ps1_montar
