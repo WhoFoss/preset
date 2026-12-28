@@ -27,46 +27,44 @@ if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
 fi
 
 # ==============================
-# Prompt (PS1) - Powerline WhoFoss
+# Prompt (PS1) - Powerline Black WhoFoss
 # ==============================
+# Define cores, ícones e ativa o prompt
 ps1_powerline() {
   NOME="whofoss"; GIT_SUJO=0; PROMPT_DIRTRIM=3
   ICONE=$'\uf306'; SEP=$'\ue0b1'; GIT_ICONE=$'\ue0a0'; PONTA=$'\ue0b0'; INICIO=$'\ue0b6'
 
+  # Protege os códigos do tput para o readline
   _c() { printf '\001%s\002' "$(tput "$@")"; }
-  C_RST=$(_c sgr0);        C_BLD=$(_c bold);        C_FUNDO=$(_c setab 235)
-  C_CINZA=$(_c setaf 240); C_BRANCO=$(_c setaf 15)
-  C_VERDE=$(_c setaf 2);   C_VERMELHO=$(_c setaf 1)
-  C_MAGENTA=$(_c setaf 5); C_AMARELO=$(_c setaf 3)
-  C_PONTA=$(_c setaf 235)
+  C_RST=$(_c sgr0);        C_BLD=$(_c bold);        C_FUNDO=$(_c setab 234)
+  C_CINZA=$(_c setaf 240); C_BRANCO=$(_c setaf 255)
+  C_CLARO=$(_c setaf 250); C_MEDIO=$(_c setaf 245)
+  C_VERMELHO=$(_c setaf 1); C_PONTA=$(_c setaf 234)
 
+  # Obtém a branch atual do Git
   _ps1_git() {
     _PS1_RAMO=""
-    local saida ramo
+    local saida ramo marca=""
     saida=$(git status --porcelain=v2 --branch --untracked-files=no 2>/dev/null) || return
     ramo=$(sed -n 's/^# branch.head //p' <<<"$saida")
     [[ $ramo == "(detached)" ]] && ramo=$(git rev-parse --short HEAD 2>/dev/null)
     ramo=${ramo//[\$\`\\]/}
-    if ((GIT_SUJO)) && grep -qv '^#' <<<"$saida"; then
-      _PS1_RAMO="${C_AMARELO}${ramo}*"
-    else
-      _PS1_RAMO="${C_MAGENTA}${ramo}"
-    fi
+    if ((GIT_SUJO)) && grep -qv '^#' <<<"$saida"; then marca="*"; fi
+    _PS1_RAMO="${ramo}${marca}"
   }
 
+  # Monta o prompt a cada comando
   _ps1_montar() {
     local rc=$?
-    local cor=$C_VERDE esq
-    ((rc)) && cor=$C_VERMELHO
-    local sep=$C_CINZA nome=$C_BRANCO
-    ((rc)) && sep=$C_VERMELHO nome=$C_VERMELHO
+    local cor=$C_BRANCO sep=$C_CINZA nome=$C_BRANCO esq
+    ((rc)) && cor=$C_VERMELHO sep=$C_VERMELHO nome=$C_VERMELHO
 
-    printf '\033]0;%s@%s:%s\007' "$USER" "${HOSTNAME%%.*}" "${PWD/#$HOME/~}"
+    printf '\033]0;%s@%s:%s\007' "$USER" "${HOSTNAME%%.*}" "${PWD/#$HOME/\~}"
 
-    esq="${C_PONTA}${INICIO}${C_FUNDO}${cor}${ICONE} ${sep}${SEP} ${C_BLD}${nome}${NOME} ${sep}${SEP} ${C_AMARELO}\w "
+    esq="${C_PONTA}${INICIO}${C_FUNDO}${cor}${ICONE} ${sep}${SEP} ${C_BLD}${nome}${NOME}${C_RST}${C_FUNDO} ${sep}${SEP} ${C_CLARO}\w "
 
     _ps1_git
-    [[ -n $_PS1_RAMO ]] && esq+="${sep}${SEP} ${C_MAGENTA}${GIT_ICONE} ${_PS1_RAMO} "
+    [[ -n $_PS1_RAMO ]] && esq+="${sep}${SEP} ${C_MEDIO}${GIT_ICONE} ${_PS1_RAMO} "
     esq+="${C_RST}${C_PONTA}${PONTA}${C_RST}"
 
     PS1="${esq} "
