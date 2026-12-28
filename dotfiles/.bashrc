@@ -31,7 +31,7 @@ fi
 # ==============================
 ps1_powerline() {
   NOME="whofoss"; GIT_SUJO=0; PROMPT_DIRTRIM=3
-  ICONE=$'\uf306'; SEP=$'\ue0b1'; GIT_ICONE=$'\ue0a0'; PONTA=$'\ue0b0'
+  ICONE=$'\uf306'; SEP=$'\ue0b1'; GIT_ICONE=$'\ue0a0'; PONTA=$'\ue0b0'; INICIO=$'\ue0b6'
 
   _c() { printf '\001%s\002' "$(tput "$@")"; }
   C_RST=$(_c sgr0);        C_BLD=$(_c bold);        C_FUNDO=$(_c setab 235)
@@ -63,7 +63,7 @@ ps1_powerline() {
 
     printf '\033]0;%s@%s:%s\007' "$USER" "${HOSTNAME%%.*}" "${PWD/#$HOME/~}"
 
-    esq="${C_FUNDO}${cor}${ICONE} ${sep}${SEP} ${C_BLD}${nome}${NOME} ${sep}${SEP} ${C_AMARELO}\w "
+    esq="${C_PONTA}${INICIO}${C_FUNDO}${cor}${ICONE} ${sep}${SEP} ${C_BLD}${nome}${NOME} ${sep}${SEP} ${C_AMARELO}\w "
 
     _ps1_git
     [[ -n $_PS1_RAMO ]] && esq+="${sep}${SEP} ${C_MAGENTA}${GIT_ICONE} ${_PS1_RAMO} "
