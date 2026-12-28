@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Wrapper de shell do kitty: exibe fastfetch uma vez ao abrir cada janela.
+if [[ -n "${KITTY_WINDOW_ID:-}" && -t 0 ]]; then
+    for _arg in "$@"; do
+        [[ $_arg == -c ]] && exec bash "$@"
+    done
+    fastfetch 2>/dev/null || true
+fi
+exec bash "$@"

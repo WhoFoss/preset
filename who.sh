@@ -304,6 +304,17 @@ get_kitty_configs() {
 
 # --- Applications ---
 
+# Install the kitty shell wrapper that shows fastfetch on startup.
+kitty_shell_install() {
+    local dest="${HOME}/.local/bin/kitty-shell"
+    local rc=0
+
+    mkdir -p "$(dirname "$dest")"
+    download "${base}/dotfiles/kitty-shell" "$dest" || rc=$?
+    (( rc == 0 )) && chmod 755 "$dest"
+    return "$rc"
+}
+
 # Install Kitty with the official installer if missing.
 kitty_install() {
     local app="${HOME}/.local/kitty.app"
@@ -512,7 +523,7 @@ log=$(mktemp /tmp/preset.XXXXXX)
 # Adaptive padding (minimum 28), computed from every step label before rendering.
 _step_labels=(
     "apt packages" "fastfetch" "config.jsonc" "aesthetic.jpg" "Nerd Font"
-    "terminal font" "debloat" "icons" "kitty" "flatpaks" "AB Download Manager"
+    "terminal font" "debloat" "kitty-shell" "icons" "kitty" "flatpaks" "AB Download Manager"
 )
 for _label in "${!dotfiles[@]}";     do _step_labels+=(".${_label}"); done
 for _label in "${!kitty_configs[@]}"; do _step_labels+=("${_label}"); done
@@ -571,6 +582,7 @@ main() {
     for label in "${!kitty_configs[@]}"; do
         step "$label" as_user download "${kitty_configs[$label]}" "${HOME}/.config/kitty/${label}"
     done
+    step "kitty-shell" as_user kitty_shell_install
     step "icons" as_user icons_apply
     step "kitty" as_user kitty_install
     step "flatpaks" as_user flatpak_install
