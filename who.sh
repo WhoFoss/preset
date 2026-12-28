@@ -384,10 +384,10 @@ fastfetch_install() {
     rm -f "$tmp"
 }
 
-# Download fastfetch's config.jsonc and logo.
+# Download fastfetch's config.jsonc and image logo.
 get_fastfetch_config() {
     download "$fastfetch_cfg" "${HOME}/.config/fastfetch/config.jsonc"
-    download "$fastfetch_logo" "${HOME}/.config/fastfetch/logo.txt"
+    download "$fastfetch_image" "${HOME}/.config/fastfetch/aesthetic.jpg"
 }
 
 # Install AB Download Manager with the official script if missing.
