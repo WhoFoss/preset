@@ -43,6 +43,10 @@ cyan="${bold_on}$(tput setaf 6 2>/dev/null || true)"
 red="${bold_on}$(tput setaf 1 2>/dev/null || true)"
 reset=$(tput sgr0 2>/dev/null || true)
 
+# Distinct skip codes so a real process exit never masquerades as "nothing to do".
+RC_UNCHANGED=10  # download: destination already matches the remote file
+RC_NOOP=11       # install/debloat/detect: nothing to do
+
 # Directories holding .desktop shortcuts (native, flatpak and snap).
 desktop_dirs=(
     /usr/share/applications
@@ -148,7 +152,7 @@ _debloat() {
         for cfg in "${debloat_cfgs[@]}"; do
             [[ -e "$cfg" ]] && present=1
         done
-        ((present)) || return 10
+        ((present)) || return "$RC_NOOP"
     fi
 
     if [[ "${#installed[@]}" -gt 0 ]]; then
@@ -246,7 +250,7 @@ download() {
 
     if cmp -s "$tmp" "$dest"; then
         rm -f "$tmp"
-        return 10
+        return "$RC_UNCHANGED"
     fi
 
     mv "$tmp" "$dest"
@@ -271,7 +275,7 @@ install_pkgs() {
     done
 
     if [[ "${#missing[@]}" -eq 0 ]]; then
-        return 10
+        return "$RC_NOOP"
     fi
 
     printf "\nThe following new packages will be installed:\n%s\n\n" "${missing[*]}"
@@ -306,7 +310,7 @@ kitty_install() {
     local desktop="${HOME}/.local/share/applications/kitty.desktop"
 
     if detect "kitty" kitty; then
-        return 10
+        return "$RC_NOOP"
     fi
 
     _install "Kitty"
@@ -337,7 +341,7 @@ flatpak_install() {
     done
 
     if [[ "${#missing[@]}" -eq 0 ]]; then
-        return 10
+        return "$RC_NOOP"
     fi
 
     printf "\nThe following new packages will be installed:\n"
@@ -358,7 +362,7 @@ fastfetch_install() {
     local tmp
 
     if detect "fastfetch" fastfetch; then
-        return 10
+        return "$RC_NOOP"
     fi
 
     _install "fastfetch"
@@ -389,7 +393,7 @@ get_fastfetch_config() {
 # Install AB Download Manager with the official script if missing.
 abdm_install() {
     if detect "abdownload" ABDownloadManager abdownloadmanager; then
-        return 10
+        return "$RC_NOOP"
     fi
 
     _install "AB Download Manager"
@@ -406,7 +410,7 @@ font_install() {
     local tmp
 
     if compgen -G "$dir/*.ttf" >/dev/null; then
-        return 10
+        return "$RC_NOOP"
     fi
 
     _install "JetBrainsMono Nerd Font"
@@ -437,7 +441,7 @@ font_gnome_terminal() {
     if [[ "$(gsettings get "$schema" font)" == "'JetBrainsMono Nerd Font 12'" &&
           "$(gsettings get "$schema" use-system-font)" == false &&
           "$(gsettings get "$schema" cursor-shape)" == "'block'" ]]; then
-        return 10
+        return "$RC_NOOP"
     fi
 
     gsettings set "$schema" use-system-font false
@@ -451,11 +455,11 @@ icons_apply() {
     local theme="Papirus-Dark"
     local schema="org.gnome.desktop.interface"
 
-    command -v gsettings &>/dev/null || return 10
+    command -v gsettings &>/dev/null || return "$RC_NOOP"
     [[ -d "/usr/share/icons/${theme}" ]] || die "Icon theme not installed: ${theme}"
 
     if [[ "$(gsettings get "$schema" icon-theme)" == "'${theme}'" ]]; then
-        return 10
+        return "$RC_NOOP"
     fi
 
     gsettings set "$schema" icon-theme "$theme"
@@ -477,10 +481,13 @@ as_user() {
         "$@"
         return
     fi
+    local uid
+    uid=$(id -u "$target_user")
     runuser -u "$target_user" -- env HOME="$HOME" \
-        DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u "$target_user")/bus" \
+        XDG_RUNTIME_DIR="/run/user/${uid}" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/${uid}/bus" \
         bash -c "set -Eeuo pipefail
-$(declare -p base abdm_script bold_on dim green cyan red reset desktop_dirs flatpaks flatpaks_detect)
+$(declare -p base abdm_script bold_on dim green cyan red reset RC_UNCHANGED RC_NOOP desktop_dirs flatpaks flatpaks_detect)
 $(declare -f)
 \"\$@\"" _ "$@"
 }
@@ -499,17 +506,31 @@ check_root
 # --- UI (same look as termux-preset) ---
 
 G=$'\e[1;32m'; B=$'\e[1m'; D=$'\e[2m'; R=$'\e[1;31m'; N=$'\e[0m'
-PAD=28
 errors=0
 log=$(mktemp /tmp/preset.XXXXXX)
 
+# Adaptive padding (minimum 28), computed from every step label before rendering.
+_step_labels=(
+    "apt packages" "fastfetch" "config.jsonc" "logo.txt" "Nerd Font"
+    "terminal font" "debloat" "icons" "kitty" "flatpaks" "AB Download Manager"
+)
+for _label in "${!dotfiles[@]}";     do _step_labels+=(".${_label}"); done
+for _label in "${!kitty_configs[@]}"; do _step_labels+=("${_label}"); done
+PAD=28
+for _label in "${_step_labels[@]}"; do
+    (( ${#_label} + 10 > PAD )) && PAD=$(( ${#_label} + 10 ))
+done
+unset _step_labels _label
+
 ui_line() {
-    local label="$1" color="$2" status="$3" dots
-    printf -v dots '%*s' "$((PAD - ${#label}))" ''
+    local label="$1" color="$2" status="$3" dots width
+    width=$((PAD - ${#label}))
+    (( width < 1 )) && width=1
+    printf -v dots '%*s' "$width" ''
     printf '%s%s%s %s%s%s %s%s%s\n' "$B" "$label" "$N" "$D" "${dots// /.}" "$N" "$color" "$status" "$N"
 }
 
-# step "name" command [args]: run quietly (output goes to the log), print ok/ERRO.
+# step "name" command [args]: run quietly (output goes to the log), print ok/skip/ERRO.
 step() {
     local label="$1" rc
     shift
@@ -519,7 +540,7 @@ step() {
     set -e
     if ((rc == 0)); then
         ui_line "$label" "$G" "ok"
-    elif ((rc == 10)); then
+    elif ((rc == RC_UNCHANGED || rc == RC_NOOP)); then
         ui_line "$label" "$D" "skip"
     else
         ui_line "$label" "$R" "ERRO"
