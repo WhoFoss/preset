@@ -33,7 +33,7 @@ export HOME
 base="https://raw.githubusercontent.com/WhoFoss/preset/refs/heads/main"
 abdm_script="https://raw.githubusercontent.com/amir1376/ab-download-manager/master/scripts/install.sh"
 fastfetch_cfg="${base}/config/fastfetch/config.jsonc"
-fastfetch_logo="${base}/config/fastfetch/logo.txt"
+fastfetch_image="${base}/config/fastfetch/aesthetic.jpg"
 
 # Colors and styles (tput).
 bold_on=$(tput bold 2>/dev/null || true)
@@ -511,7 +511,7 @@ log=$(mktemp /tmp/preset.XXXXXX)
 
 # Adaptive padding (minimum 28), computed from every step label before rendering.
 _step_labels=(
-    "apt packages" "fastfetch" "config.jsonc" "logo.txt" "Nerd Font"
+    "apt packages" "fastfetch" "config.jsonc" "aesthetic.jpg" "Nerd Font"
     "terminal font" "debloat" "icons" "kitty" "flatpaks" "AB Download Manager"
 )
 for _label in "${!dotfiles[@]}";     do _step_labels+=(".${_label}"); done
@@ -561,7 +561,7 @@ main() {
     step "apt packages" install_pkgs
     step "fastfetch" fastfetch_install
     step "config.jsonc" as_user download "$fastfetch_cfg" "${HOME}/.config/fastfetch/config.jsonc"
-    step "logo.txt" as_user download "$fastfetch_logo" "${HOME}/.config/fastfetch/logo.txt"
+    step "aesthetic.jpg" as_user download "$fastfetch_image" "${HOME}/.config/fastfetch/aesthetic.jpg"
     step "Nerd Font" as_user font_install
     step "terminal font" as_user font_gnome_terminal
     for label in "${!dotfiles[@]}"; do
