@@ -88,6 +88,7 @@ apt_pkgs=(
     "papirus-icon-theme|"
     "firefox|firefox firefox-esr"
     "keepassxc|keepassxc"
+    "vlc|vlc"
 )
 
 # Apt packages to remove (wildcards allowed); edit to taste.
@@ -477,6 +478,25 @@ icons_apply() {
     _config "icons ${theme}"
 }
 
+# Enable VLC dark palette (Qt interface).
+vlc_dark_theme() {
+    local conf="${HOME}/.config/vlc/vlcrc"
+
+    mkdir -p "$(dirname "$conf")"
+
+    if [[ -f "$conf" ]] && grep -qx 'qt-dark-palette=1' "$conf"; then
+        return "$RC_NOOP"
+    fi
+
+    if [[ -f "$conf" ]] && grep -qE '^#?qt-dark-palette=' "$conf"; then
+        sed -i 's/^#\?qt-dark-palette=.*/qt-dark-palette=1/' "$conf"
+    else
+        printf '%s\n' 'qt-dark-palette=1' >> "$conf"
+    fi
+
+    _config "VLC dark theme"
+}
+
 # --- Checks ---
 
 # Ensure the script runs as root.
@@ -523,7 +543,7 @@ log=$(mktemp /tmp/preset.XXXXXX)
 # Adaptive padding (minimum 28), computed from every step label before rendering.
 _step_labels=(
     "apt packages" "fastfetch" "config.jsonc" "aesthetic.jpg" "Nerd Font"
-    "terminal font" "debloat" "kitty-shell" "icons" "kitty" "flatpaks" "AB Download Manager"
+    "terminal font" "debloat" "kitty-shell" "icons" "vlc dark theme" "kitty" "flatpaks" "AB Download Manager"
 )
 for _label in "${!dotfiles[@]}";     do _step_labels+=(".${_label}"); done
 for _label in "${!kitty_configs[@]}"; do _step_labels+=("${_label}"); done
@@ -584,6 +604,7 @@ main() {
     done
     step "kitty-shell" as_user kitty_shell_install
     step "icons" as_user icons_apply
+    step "vlc dark theme" as_user vlc_dark_theme
     step "kitty" as_user kitty_install
     step "flatpaks" as_user flatpak_install
     step "AB Download Manager" as_user abdm_install
